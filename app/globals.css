@@ -1,0 +1,145 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root,
+[data-theme="dark"] {
+  --surface-950: #0A0A0B;
+  --surface-900: #121316;
+  --surface-800: #1C1E24;
+  --surface-700: #272A33;
+  --text-primary: #F5F5F0;
+  --text-secondary: #A8ACB6;
+  --accent: #CCFF00;
+  --accent-fg: #0A0A0B;
+  --accent-hover: #B3E600;
+  --accent-glow: rgba(204, 255, 0, 0.25);
+  --success: #22C55E;
+  --warning: #F59E0B;
+  --error: #EF4444;
+}
+
+[data-theme="light"] {
+  --surface-950: #F7F7F5;
+  --surface-900: #FFFFFF;
+  --surface-800: #EFEFEC;
+  --surface-700: #D8D8D2;
+  --text-primary: #0F1013;
+  --text-secondary: #4B4F5A;
+  --accent: #CCFF00;
+  --accent-fg: #0A0A0B;
+  --accent-hover: #B3E600;
+  --accent-glow: rgba(204, 255, 0, 0.25);
+  --success: #16A34A;
+  --warning: #D97706;
+  --error: #DC2626;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface-950: #0A0A0B;
+    --surface-900: #121316;
+    --surface-800: #1C1E24;
+    --surface-700: #272A33;
+    --text-primary: #F5F5F0;
+    --text-secondary: #A8ACB6;
+  }
+}
+
+[data-accent="volt"] {
+  --accent: #CCFF00;
+  --accent-fg: #0A0A0B;
+  --accent-hover: #B3E600;
+  --accent-glow: rgba(204, 255, 0, 0.25);
+}
+
+[data-accent="cyan"] {
+  --accent: #00F0FF;
+  --accent-fg: #0A0A0B;
+  --accent-hover: #00D9E6;
+  --accent-glow: rgba(0, 240, 255, 0.25);
+}
+
+[data-accent="ember"] {
+  --accent: #FF5C00;
+  --accent-fg: #0A0A0B;
+  --accent-hover: #E65300;
+  --accent-glow: rgba(255, 92, 0, 0.28);
+}
+
+@theme inline {
+  --font-display: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  background-color: var(--surface-950);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--surface-950);
+  color: var(--text-primary);
+  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  letter-spacing: 0.005em;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus visibility for WCAG 2.2 AA */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Skip link for keyboard navigation */
+.skip-link {
+  position: absolute;
+  top: -120px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 18px;
+  background-color: var(--accent);
+  color: var(--accent-fg);
+  font-weight: 700;
+  border-radius: 9999px;
+  transition: top 150ms ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Respect user motion preferences globally */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Subtle architectural grid texture */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
