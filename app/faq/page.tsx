@@ -24,16 +24,16 @@ export default function FaqPage() {
           buildFaqJsonLd(EXTENDED_FAQS),
         ]}
       />
-      <section className="bg-[var(--surface-950)] pt-14 pb-2 lg:pt-20">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">
+      <section className="bg-[var(--surface-950)] pt-28 pb-10 lg:pt-36 lg:pb-14 border-b border-[var(--surface-700)]">
+        <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
+          <div className="max-w-3xl">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
               HELP &amp; POLICIES
             </p>
-            <h1 className="mt-3 font-display text-4xl font-extrabold tracking-[-0.025em] text-[var(--text-primary)] sm:text-5xl">
-              Frequently Asked Questions
+            <h1 className="mt-4 font-display text-5xl font-extrabold uppercase tracking-[-0.02em] text-[var(--text-primary)] sm:text-6xl lg:text-7xl leading-[0.94]">
+              Frequently Asked <span className="font-editorial italic font-normal normal-case">Questions.</span>
             </h1>
-            <p className="mt-4 text-base text-[var(--text-secondary)]">
+            <p className="mt-5 text-base text-[var(--text-secondary)] max-w-2xl">
               Everything you need to know before stepping onto the floor for your free trial.
             </p>
           </div>

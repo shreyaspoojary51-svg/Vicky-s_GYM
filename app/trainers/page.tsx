@@ -20,16 +20,16 @@ export default function TrainersPage() {
           { name: 'Trainers', path: '/trainers' },
         ])}
       />
-      <section className="bg-[var(--surface-950)] py-14 lg:py-20">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-12">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">
+      <section className="bg-[var(--surface-950)] pt-28 pb-20 lg:pt-36 lg:pb-28">
+        <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
+          <div className="max-w-3xl mb-14 border-b border-[var(--surface-700)] pb-8">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
               COACHES WHO ACTUALLY COACH
             </p>
-            <h1 className="mt-3 font-display text-4xl font-extrabold tracking-[-0.025em] text-[var(--text-primary)] sm:text-5xl">
-              Certified floor trainers across every shift
+            <h1 className="mt-4 font-display text-5xl font-extrabold uppercase tracking-[-0.02em] text-[var(--text-primary)] sm:text-6xl lg:text-7xl leading-[0.94]">
+              Certified floor coaches <span className="font-editorial italic font-normal normal-case">every shift.</span>
             </h1>
-            <p className="mt-4 text-base text-[var(--text-secondary)] leading-relaxed">
+            <p className="mt-5 text-base text-[var(--text-secondary)] leading-relaxed max-w-2xl">
               General form supervision and beginner onboarding are included with every membership —
               with optional 1-on-1 Personal Training available when you want dedicated programming.
             </p>

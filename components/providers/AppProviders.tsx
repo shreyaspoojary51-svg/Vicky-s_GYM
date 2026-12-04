@@ -12,7 +12,7 @@ import React, {
 import Lenis from 'lenis';
 import type { BRANCH_OPTIONS } from '@/lib/validations';
 
-export type AccentTheme = 'volt' | 'cyan' | 'ember';
+export type AccentTheme = 'ember' | 'brass' | 'volt';
 export type BranchOption = (typeof BRANCH_OPTIONS)[number];
 
 interface AppContextValue {
@@ -26,7 +26,7 @@ interface AppContextValue {
 
 const AppContext = createContext<AppContextValue | null>(null);
 
-const ACCENT_STORAGE_KEY = 'vickys-gym-accent';
+const ACCENT_STORAGE_KEY = 'vickys-gym-accent-v2';
 const accentListeners = new Set<() => void>();
 
 function subscribeAccent(cb: () => void) {
@@ -41,11 +41,11 @@ function subscribeAccent(cb: () => void) {
 function getAccentSnapshot(): AccentTheme {
   try {
     const saved = window.localStorage.getItem(ACCENT_STORAGE_KEY);
-    if (saved === 'volt' || saved === 'cyan' || saved === 'ember') return saved;
+    if (saved === 'ember' || saved === 'brass' || saved === 'volt') return saved;
   } catch {
     // ignore storage errors
   }
-  return 'volt';
+  return 'ember';
 }
 
 export function useAppContext(): AppContextValue {
@@ -60,14 +60,13 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
   const accent = useSyncExternalStore<AccentTheme>(
     subscribeAccent,
     getAccentSnapshot,
-    () => 'volt'
+    () => 'ember'
   );
   const [isTrialModalOpen, setIsTrialModalOpen] = useState(false);
   const [preselectedBranch, setPreselectedBranch] = useState<BranchOption>(
     'Kokanipada (Dahisar East)'
   );
 
-  // Sync DOM dataset attribute when accent changes
   useEffect(() => {
     document.documentElement.dataset.accent = accent;
   }, [accent]);
@@ -77,7 +76,7 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
     try {
       window.localStorage.setItem(ACCENT_STORAGE_KEY, next);
     } catch {
-      // Ignore storage errors in private browsing
+      // ignore storage errors
     }
     accentListeners.forEach((listener) => listener());
   }, []);
@@ -93,14 +92,13 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
     setIsTrialModalOpen(false);
   }, []);
 
-  // Initialize Lenis smooth scrolling only when user has NOT requested reduced motion
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reducedMotion) return;
 
     const lenis = new Lenis({
-      duration: 1.05,
+      duration: 1.15,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     });

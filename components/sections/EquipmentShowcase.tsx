@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
+import { ArrowUpRight, ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { EQUIPMENT_GALLERY, type GalleryItem } from '@/lib/config/site';
 import { Reveal } from '@/components/motion/MotionPrimitives';
@@ -24,11 +24,9 @@ export function EquipmentShowcase({
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   const closeLightbox = useCallback(() => setActiveIndex(null), []);
-
   const showPrev = useCallback(() => {
     setActiveIndex((prev) => (prev === null ? null : (prev - 1 + items.length) % items.length));
   }, [items.length]);
-
   const showNext = useCallback(() => {
     setActiveIndex((prev) => (prev === null ? null : (prev + 1) % items.length));
   }, [items.length]);
@@ -53,79 +51,114 @@ export function EquipmentShowcase({
   return (
     <section
       aria-labelledby={showHeader ? 'equipment-heading' : undefined}
-      className="bg-[var(--surface-900)] py-20 lg:py-28 border-t border-[var(--surface-700)]"
+      className="bg-[#0B0B0A] text-[var(--text-primary)] py-20 lg:py-28 border-t border-white/10"
     >
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
         {showHeader && (
-          <Reveal className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between mb-12">
-            <div className="max-w-2xl">
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">
-                INSIDE THE FLOOR
-              </p>
+          <Reveal className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between pb-12 border-b border-white/10 mb-12">
+            <div>
+              <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--accent)]">
+                03 / INSIDE THE IRON
+              </div>
               <h2
                 id="equipment-heading"
-                className="mt-3 font-display text-3xl font-extrabold tracking-[-0.02em] text-[var(--text-primary)] sm:text-4xl"
+                className="mt-3 font-display text-4xl font-extrabold uppercase leading-[0.94] tracking-[-0.02em] sm:text-6xl"
               >
-                Real iron, functional turf, and steam recovery
+                Real iron,{' '}
+                <span className="font-editorial italic font-normal lowercase text-[var(--accent)]">
+                  turf
+                </span>{' '}
+                &amp; recovery.
               </h2>
             </div>
+
             {showSeeAllLink && (
               <Link
                 href="/gallery"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent)] hover:underline whitespace-nowrap"
+                className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-[var(--text-primary)] border-b border-white/30 pb-1 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors whitespace-nowrap"
               >
-                <span>Explore Full Gallery</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                <span>Open Full Floor Lookbook</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             )}
           </Reveal>
         )}
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((item, idx) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => {
-                setActiveIndex(idx);
-                trackEvent('gallery_open', { image_id: item.id });
-              }}
-              aria-label={`Open full view: ${item.title}`}
-              className={cn(
-                'group relative overflow-hidden rounded-2xl border border-[var(--surface-700)] bg-[var(--surface-950)] text-left focus-visible:ring-2 focus-visible:ring-[var(--accent)]',
-                idx === 0 && 'sm:col-span-2 lg:col-span-2 aspect-[16/10]',
-                idx !== 0 && 'aspect-[4/3]'
-              )}
-            >
-              <Image
-                src={item.image}
-                alt={item.alt}
-                fill
-                sizes={idx === 0 ? '(max-width: 1024px) 100vw, 66vw' : '(max-width: 640px) 100vw, 33vw'}
-                referrerPolicy="no-referrer"
-                className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#0A0A0B]/92 via-[#0A0A0B]/25 to-transparent"
-              />
-              <div className="absolute top-3.5 right-3.5 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-black/55 text-white opacity-90 group-hover:bg-[var(--accent)] group-hover:text-[var(--accent-fg)] transition-colors">
-                <Expand className="h-4 w-4" aria-hidden="true" />
-              </div>
-              <div className="absolute inset-x-0 bottom-0 p-5">
-                <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--accent)]">
-                  {item.category} · {item.branch}
-                </div>
-                <h3 className="mt-1 font-display text-lg font-bold text-[var(--text-primary)]">
-                  {item.title}
-                </h3>
-              </div>
-            </button>
-          ))}
+        {/* Asymmetric Editorial Magazine Grid */}
+        <div className="grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-12">
+          {items.map((item, idx) => {
+            const spanClass =
+              items.length >= 6
+                ? idx === 0
+                  ? 'md:col-span-7'
+                  : idx === 1
+                    ? 'md:col-span-5 md:mt-10'
+                    : idx === 2
+                      ? 'md:col-span-5'
+                      : idx === 3
+                        ? 'md:col-span-7 md:-mt-6'
+                        : 'md:col-span-6'
+                : 'md:col-span-6';
+
+            const aspectClass =
+              idx === 0 || idx === 3
+                ? 'aspect-[16/10]'
+                : idx === 1
+                  ? 'aspect-[4/5]'
+                  : 'aspect-[4/3]';
+
+            return (
+              <figure key={item.id} className={cn('group flex flex-col', spanClass)}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveIndex(idx);
+                    trackEvent('gallery_open', { image_id: item.id });
+                  }}
+                  aria-label={`Inspect photo plate: ${item.title}`}
+                  className={cn(
+                    'relative w-full overflow-hidden bg-[#131311] text-left focus-visible:ring-2 focus-visible:ring-[var(--accent)]',
+                    aspectClass
+                  )}
+                >
+                  <Image
+                    src={item.image}
+                    alt={item.alt}
+                    fill
+                    sizes={
+                      idx === 0 || idx === 3
+                        ? '(max-width: 768px) 100vw, 58vw'
+                        : '(max-width: 768px) 100vw, 42vw'
+                    }
+                    referrerPolicy="no-referrer"
+                    className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors duration-500"
+                  />
+                  <div className="absolute top-4 right-4 flex h-9 w-9 items-center justify-center border border-white/20 bg-black/60 text-white backdrop-blur-sm group-hover:bg-[var(--accent)] group-hover:border-[var(--accent)] group-hover:text-[var(--accent-fg)] transition-colors">
+                    <Expand className="h-3.5 w-3.5" aria-hidden="true" />
+                  </div>
+                </button>
+
+                <figcaption className="mt-3.5 flex items-baseline justify-between gap-4 border-t border-white/10 pt-3">
+                  <div>
+                    <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--accent)]">
+                      PLATE 0{idx + 1} · {item.category} · {item.branch}
+                    </div>
+                    <h3 className="mt-1 font-display text-xl font-bold uppercase tracking-[0.03em] text-[var(--text-primary)]">
+                      {item.title}
+                    </h3>
+                  </div>
+                </figcaption>
+              </figure>
+            );
+          })}
         </div>
       </div>
 
-      {/* Accessible Lightbox */}
+      {/* Architectural Fullscreen Lightbox */}
       <AnimatePresence>
         {activeItem && activeIndex !== null && (
           <div
@@ -139,35 +172,37 @@ export function EquipmentShowcase({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={closeLightbox}
-              className="fixed inset-0 bg-black/90 backdrop-blur-md"
+              className="fixed inset-0 bg-[#0B0B0A]/94 backdrop-blur-md"
             />
             <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
+              initial={{ opacity: 0, scale: 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.18 }}
-              className="relative z-10 w-full max-w-4xl overflow-hidden rounded-2xl border border-[var(--surface-700)] bg-[var(--surface-900)] shadow-2xl"
+              exit={{ opacity: 0, scale: 0.97 }}
+              transition={{ duration: 0.2 }}
+              className="relative z-10 w-full max-w-5xl border border-white/15 bg-[#131311]"
             >
               <div className="relative aspect-[16/10] w-full bg-black">
                 <Image
                   src={activeItem.image}
                   alt={activeItem.alt}
                   fill
-                  sizes="(max-width: 1024px) 100vw, 900px"
+                  sizes="(max-width: 1024px) 100vw, 1024px"
                   referrerPolicy="no-referrer"
                   className="object-cover"
                 />
               </div>
 
-              <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-col gap-4 border-t border-white/10 p-5 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <div className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--accent)]">
-                    {activeItem.category} · {activeItem.branch} ({activeIndex + 1}/{items.length})
+                  <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--accent)]">
+                    PLATE 0{activeIndex + 1} / 0{items.length} · {activeItem.branch}
                   </div>
-                  <h3 className="mt-1 font-display text-lg font-bold text-[var(--text-primary)]">
+                  <h3 className="mt-1 font-display text-2xl font-bold uppercase tracking-[0.03em] text-[var(--text-primary)]">
                     {activeItem.title}
                   </h3>
-                  <p className="mt-1 text-sm text-[var(--text-secondary)]">{activeItem.caption}</p>
+                  <p className="mt-1 text-xs sm:text-sm text-[var(--text-secondary)]">
+                    {activeItem.caption}
+                  </p>
                 </div>
 
                 <div className="flex shrink-0 items-center gap-2">
@@ -175,7 +210,7 @@ export function EquipmentShowcase({
                     type="button"
                     onClick={showPrev}
                     aria-label="Previous photo"
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--surface-700)] text-[var(--text-primary)] hover:border-[var(--accent)]"
+                    className="inline-flex h-10 w-10 items-center justify-center border border-white/15 text-[var(--text-primary)] hover:border-[var(--accent)]"
                   >
                     <ChevronLeft className="h-5 w-5" aria-hidden="true" />
                   </button>
@@ -183,7 +218,7 @@ export function EquipmentShowcase({
                     type="button"
                     onClick={showNext}
                     aria-label="Next photo"
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--surface-700)] text-[var(--text-primary)] hover:border-[var(--accent)]"
+                    className="inline-flex h-10 w-10 items-center justify-center border border-white/15 text-[var(--text-primary)] hover:border-[var(--accent)]"
                   >
                     <ChevronRight className="h-5 w-5" aria-hidden="true" />
                   </button>
@@ -191,7 +226,7 @@ export function EquipmentShowcase({
                     type="button"
                     onClick={closeLightbox}
                     aria-label="Close photo lightbox"
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--accent)] text-[var(--accent-fg)]"
+                    className="inline-flex h-10 w-10 items-center justify-center bg-[var(--accent)] text-[var(--accent-fg)]"
                   >
                     <X className="h-5 w-5" aria-hidden="true" />
                   </button>

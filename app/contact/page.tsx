@@ -16,7 +16,7 @@ export const metadata = buildPageMetadata({
 
 export default function ContactPage() {
   return (
-    <div className="bg-[var(--surface-950)] py-14 lg:py-20">
+    <div className="bg-[var(--surface-950)] pt-28 pb-20 lg:pt-36 lg:pb-28">
       <StructuredData
         data={[
           buildOrganizationJsonLd(),
@@ -27,25 +27,25 @@ export default function ContactPage() {
         ]}
       />
 
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mb-12">
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">
-            GET IN TOUCH
+      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
+        <div className="max-w-3xl mb-14 border-b border-[var(--surface-700)] pb-8">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+            GET IN TOUCH · 7 DAYS A WEEK
           </p>
-          <h1 className="mt-3 font-display text-4xl font-extrabold tracking-[-0.025em] text-[var(--text-primary)] sm:text-5xl">
-            Contact our reception desks
+          <h1 className="mt-4 font-display text-5xl font-extrabold uppercase tracking-[-0.02em] text-[var(--text-primary)] sm:text-6xl lg:text-7xl leading-[0.94]">
+            Contact our <span className="font-editorial italic font-normal normal-case">reception desks.</span>
           </h1>
-          <p className="mt-4 text-base text-[var(--text-secondary)]">
+          <p className="mt-5 text-base text-[var(--text-secondary)] max-w-2xl">
             Have a question about timings, ladies batches, personal training, or corporate plans?
             Call directly or send a note below.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-start">
           {/* Contact Info & Branch Directory */}
           <div className="lg:col-span-6 space-y-5">
-            <div className="rounded-2xl border border-[var(--surface-700)] bg-[var(--surface-900)] p-6 space-y-4">
-              <h2 className="font-display text-lg font-bold text-[var(--text-primary)]">
+            <div className="border-l-2 border-[var(--accent)] border-y border-r border-y-[var(--surface-700)] border-r-[var(--surface-700)] bg-[var(--surface-900)] p-6 sm:p-7 space-y-4">
+              <h2 className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[var(--text-primary)]">
                 Central Reception &amp; General Enquiries
               </h2>
               <div className="space-y-3 text-sm">
@@ -77,49 +77,50 @@ export default function ContactPage() {
               </div>
             </div>
 
-            {LOCATIONS.map((loc) => (
-              <div
-                key={loc.slug}
-                className="rounded-2xl border border-[var(--surface-700)] bg-[var(--surface-900)] p-5 space-y-2"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <Link
-                    href={`/locations/${loc.slug}`}
-                    className="font-display text-base font-bold text-[var(--text-primary)] hover:text-[var(--accent)]"
-                  >
-                    {loc.shortName}
-                  </Link>
-                  <a
-                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                      loc.mapsQuery
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent)] hover:underline"
-                  >
-                    <span>Directions</span>
-                    <ExternalLink className="h-3 w-3" aria-hidden="true" />
-                  </a>
+            <div className="border border-[var(--surface-700)] divide-y divide-[var(--surface-700)] bg-[var(--surface-900)]">
+              {LOCATIONS.map((loc) => (
+                <div key={loc.slug} className="p-5 sm:p-6 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <Link
+                      href={`/locations/${loc.slug}`}
+                      className="font-display text-2xl font-extrabold uppercase text-[var(--text-primary)] hover:text-[var(--accent)] transition-colors leading-none"
+                    >
+                      {loc.shortName}
+                    </Link>
+                    <a
+                      href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                        loc.mapsQuery
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--accent)] hover:underline"
+                    >
+                      <span>Directions</span>
+                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    </a>
+                  </div>
+                  <p className="flex items-start gap-2 text-xs text-[var(--text-secondary)]">
+                    <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent)]" aria-hidden="true" />
+                    <span>{loc.address}</span>
+                  </p>
+                  <p className="text-xs font-mono text-[var(--text-secondary)]">
+                    {loc.hoursWeekday} · {loc.hoursSunday}
+                  </p>
                 </div>
-                <p className="flex items-start gap-2 text-xs text-[var(--text-secondary)]">
-                  <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent)]" aria-hidden="true" />
-                  <span>{loc.address}</span>
-                </p>
-                <p className="text-xs font-mono text-[var(--text-secondary)]">
-                  {loc.hoursWeekday} · {loc.hoursSunday}
-                </p>
-              </div>
-            ))}
+              ))}
+            </div>
 
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {ADDITIONAL_NETWORK_AREAS.map((area) => (
                 <div
                   key={area.name}
-                  className="rounded-xl border border-[var(--surface-700)] bg-[var(--surface-900)]/70 p-4 text-xs"
+                  className="border border-[var(--surface-700)] bg-[var(--surface-900)] p-5 text-xs"
                 >
-                  <div className="font-bold text-[var(--text-primary)]">{area.name}</div>
-                  <p className="mt-1 text-[var(--text-secondary)]">{area.address}</p>
-                  <p className="mt-1.5 font-mono text-[var(--accent)]">{area.phone}</p>
+                  <div className="font-display text-lg font-extrabold uppercase text-[var(--text-primary)]">
+                    {area.name}
+                  </div>
+                  <p className="mt-1.5 text-[var(--text-secondary)]">{area.address}</p>
+                  <p className="mt-2 font-mono text-[var(--accent)]">{area.phone}</p>
                 </div>
               ))}
             </div>
@@ -127,7 +128,7 @@ export default function ContactPage() {
 
           {/* Contact Form */}
           <div className="lg:col-span-6">
-            <h2 className="font-display text-xl font-bold text-[var(--text-primary)] mb-4">
+            <h2 className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-[var(--text-secondary)] mb-4">
               Send a message to any branch
             </h2>
             <ContactForm />

@@ -19,11 +19,11 @@ export function GalleryFilterGrid() {
 
   return (
     <div>
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 pb-4">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12 pb-6">
         <div
           role="tablist"
           aria-label="Filter gym photos by zone"
-          className="flex flex-wrap gap-2"
+          className="flex flex-wrap gap-2 border-y border-white/10 py-4"
         >
           {CATEGORIES.map((cat) => {
             const active = category === cat;
@@ -35,10 +35,10 @@ export function GalleryFilterGrid() {
                 aria-selected={active}
                 onClick={() => setCategory(cat)}
                 className={cn(
-                  'h-10 rounded-full px-4 text-xs sm:text-sm font-semibold transition-colors',
+                  'h-9 px-4 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors',
                   active
-                    ? 'bg-[var(--accent)] text-[var(--accent-fg)]'
-                    : 'border border-[var(--surface-700)] bg-[var(--surface-900)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                    ? 'bg-[var(--accent)] text-[var(--accent-fg)] font-bold'
+                    : 'border border-white/15 bg-[#131311] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                 )}
               >
                 {cat}

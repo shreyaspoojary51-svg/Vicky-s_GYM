@@ -2,9 +2,9 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowUpRight, Check } from 'lucide-react';
 import { DAY_PASS_INFO, PRICING_PLANS } from '@/lib/config/site';
-import { Reveal, StaggerContainer, StaggerItem } from '@/components/motion/MotionPrimitives';
+import { Reveal } from '@/components/motion/MotionPrimitives';
 import { trackEvent } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
 
@@ -20,132 +20,159 @@ export function PricingPreview({ showAllPlans = false }: PricingPreviewProps) {
   return (
     <section
       aria-labelledby="pricing-heading"
-      className="bg-[var(--surface-950)] py-20 lg:py-28 border-t border-[var(--surface-700)]"
+      className="bg-[var(--paper-100)] text-[var(--paper-ink)] py-20 lg:py-28 border-t border-[var(--paper-rule)]"
     >
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        <Reveal className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between mb-12">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
+        <Reveal className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between pb-12 border-b border-[var(--paper-rule)]">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">
-              TRANSPARENT PLANS
-            </p>
+            <div className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--paper-muted)]">
+              04 / MEMBERSHIP LEDGER
+            </div>
             <h2
               id="pricing-heading"
-              className="mt-3 font-display text-3xl font-extrabold tracking-[-0.02em] text-[var(--text-primary)] sm:text-4xl"
+              className="mt-3 font-display text-4xl font-extrabold uppercase leading-[0.94] tracking-[-0.02em] sm:text-6xl"
             >
-              Honest Mumbai pricing — published upfront
+              Published upfront.{' '}
+              <span className="font-editorial italic font-normal lowercase text-[var(--accent)]">
+                Zero
+              </span>{' '}
+              surprise fees.
             </h2>
-            <p className="mt-3 text-base text-[var(--text-secondary)]">
-              No hidden registration traps or pushy upsells. Walk in for a free trial first, then
-              pick the billing cycle that fits your routine.
-            </p>
           </div>
-          {!showAllPlans && (
-            <Link
-              href="/pricing"
-              onClick={() => trackEvent('pricing_view', { source: 'homepage_preview' })}
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--accent)] hover:underline whitespace-nowrap"
-            >
-              <span>Compare All 4 Plans</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          )}
+
+          <div className="flex flex-col items-start lg:items-end gap-3">
+            <p className="max-w-sm text-sm text-[var(--paper-muted)] lg:text-right">
+              No secret admission charges or lock-in contracts. Take your free trial first — choose
+              your cycle only when you love the floor.
+            </p>
+            {!showAllPlans && (
+              <Link
+                href="/pricing"
+                onClick={() => trackEvent('pricing_view', { source: 'homepage_preview' })}
+                className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[var(--paper-ink)] border-b border-[var(--paper-ink)] pb-0.5 hover:text-[var(--accent)] hover:border-[var(--accent)] transition-colors"
+              >
+                <span>Compare All 4 Tiers &amp; Matrix</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            )}
+          </div>
         </Reveal>
 
-        <StaggerContainer
-          className={cn(
-            'grid grid-cols-1 gap-6',
-            showAllPlans ? 'md:grid-cols-2 lg:grid-cols-4' : 'md:grid-cols-3'
-          )}
-        >
-          {plans.map((plan) => (
-            <StaggerItem
+        {/* Club Membership Ledger Rows — Architectural Typography, Zero AI SaaS Cards */}
+        <div className="divide-y divide-[var(--paper-rule)] border-b border-[var(--paper-rule)]">
+          {plans.map((plan, idx) => (
+            <div
               key={plan.id}
               className={cn(
-                'relative flex flex-col justify-between rounded-2xl border p-7 transition-all duration-200 hover:-translate-y-1',
+                'grid grid-cols-1 gap-6 py-8 lg:grid-cols-12 lg:items-center lg:py-10 transition-colors',
                 plan.popular
-                  ? 'border-[var(--accent)] bg-[var(--surface-900)] shadow-[0_0_40px_var(--accent-glow)]'
-                  : 'border-[var(--surface-700)] bg-[var(--surface-900)] hover:border-[var(--text-secondary)]/60'
+                  ? 'bg-[#0B0B0A] text-[var(--text-primary)] -mx-4 px-4 sm:-mx-8 sm:px-8 lg:-mx-6 lg:px-6 my-2'
+                  : ''
               )}
             >
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-display text-lg font-bold text-[var(--text-primary)]">
-                    {plan.name}
+              {/* Tier Title + Index */}
+              <div className="lg:col-span-3">
+                <div className="flex items-center gap-3">
+                  <span
+                    className={cn(
+                      'font-mono text-xs tabular-nums',
+                      plan.popular ? 'text-[var(--accent)]' : 'text-[var(--paper-muted)]'
+                    )}
+                  >
+                    0{idx + 1}
                   </span>
-                  {plan.popular ? (
-                    <span className="rounded-md bg-[var(--accent)] px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.06em] text-[var(--accent-fg)]">
-                      Most Popular
-                    </span>
-                  ) : (
-                    <span className="font-mono text-xs text-[var(--text-secondary)]">
-                      {plan.duration}
+                  {plan.popular && (
+                    <span className="bg-[var(--accent)] px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--accent-fg)]">
+                      Most Chosen
                     </span>
                   )}
                 </div>
-
-                <div className="mt-6 flex items-baseline gap-2">
-                  <span className="font-mono text-4xl font-bold tracking-tight text-[var(--text-primary)] tabular-nums">
-                    {plan.priceFormatted}
-                  </span>
-                  <span className="text-xs text-[var(--text-secondary)]">/ {plan.duration}</span>
-                </div>
-                <p className="mt-1 font-mono text-xs font-semibold text-[var(--accent)] tabular-nums">
-                  {plan.effectiveMonthly}
-                </p>
-
-                <p className="mt-4 text-sm text-[var(--text-secondary)] leading-relaxed">
+                <h3 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold uppercase tracking-[0.02em]">
+                  {plan.name}
+                </h3>
+                <p
+                  className={cn(
+                    'mt-1 text-xs leading-relaxed',
+                    plan.popular ? 'text-[var(--text-secondary)]' : 'text-[var(--paper-muted)]'
+                  )}
+                >
                   {plan.tagline}
                 </p>
-
-                <ul className="mt-6 space-y-3 border-t border-[var(--surface-700)] pt-6 text-sm text-[var(--text-primary)]/90">
-                  {plan.inclusions.map((inc) => (
-                    <li key={inc} className="flex items-start gap-2.5">
-                      <Check
-                        className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]"
-                        aria-hidden="true"
-                      />
-                      <span>{inc}</span>
-                    </li>
-                  ))}
-                </ul>
               </div>
 
-              <div className="mt-8">
+              {/* Monumental Price Spec */}
+              <div className="lg:col-span-3">
+                <div className="font-display text-5xl sm:text-6xl font-extrabold tracking-tight tabular-nums leading-none">
+                  {plan.priceFormatted}
+                </div>
+                <div
+                  className={cn(
+                    'mt-2 font-mono text-xs uppercase tracking-[0.12em] tabular-nums',
+                    plan.popular ? 'text-[var(--accent)]' : 'text-[var(--paper-muted)]'
+                  )}
+                >
+                  {plan.duration} · {plan.effectiveMonthly}
+                </div>
+              </div>
+
+              {/* Clean Inclusions */}
+              <ul
+                className={cn(
+                  'lg:col-span-4 grid grid-cols-1 gap-2 text-xs sm:text-sm',
+                  plan.popular ? 'text-[var(--text-primary)]/90' : 'text-[var(--paper-ink)]/85'
+                )}
+              >
+                {plan.inclusions.map((inc) => (
+                  <li key={inc} className="flex items-start gap-2">
+                    <Check
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]"
+                      aria-hidden="true"
+                    />
+                    <span>{inc}</span>
+                  </li>
+                ))}
+              </ul>
+
+              {/* Sharp CTA */}
+              <div className="lg:col-span-2 lg:text-right">
                 <Link
                   href="/free-trial"
                   onClick={() => trackEvent('cta_click', { location: `pricing_${plan.id}` })}
                   className={cn(
-                    'flex h-12 w-full items-center justify-center rounded-full text-sm font-bold transition-colors',
+                    'inline-flex h-12 w-full lg:w-auto items-center justify-center gap-2 px-5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] transition-colors whitespace-nowrap',
                     plan.popular
                       ? 'bg-[var(--accent)] text-[var(--accent-fg)] hover:bg-[var(--accent-hover)]'
-                      : 'border border-[var(--surface-700)] bg-[var(--surface-950)] text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)]'
+                      : 'border border-[var(--paper-ink)] text-[var(--paper-ink)] hover:bg-[var(--paper-ink)] hover:text-[var(--paper-100)]'
                   )}
                 >
-                  {plan.ctaLabel}
+                  <span>Start Trial</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               </div>
-            </StaggerItem>
-          ))}
-        </StaggerContainer>
-
-        {/* FlexIndia ₹49 Day Pass Strip */}
-        <Reveal className="mt-8 flex flex-col gap-4 rounded-2xl border border-[var(--surface-700)] bg-[var(--surface-900)] p-6 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <div className="font-mono text-xs font-semibold uppercase tracking-[0.08em] text-[var(--accent)]">
-              SINGLE-DAY TRIAL OPTION · {DAY_PASS_INFO.priceFormatted} VIA {DAY_PASS_INFO.provider}
             </div>
-            <p className="mt-1.5 font-display text-base font-bold text-[var(--text-primary)]">
+          ))}
+        </div>
+
+        {/* FlexIndia ₹49 Single-Day Pass Architectural Strip */}
+        <div className="mt-8 flex flex-col gap-5 bg-[#131311] text-[var(--text-primary)] p-6 sm:p-8 lg:flex-row lg:items-center lg:justify-between">
+          <div>
+            <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--accent)]">
+              SINGLE-DAY DROP-IN · {DAY_PASS_INFO.priceFormatted} VIA {DAY_PASS_INFO.provider}
+            </div>
+            <p className="mt-2 font-display text-2xl sm:text-3xl font-bold uppercase tracking-[0.02em]">
               {DAY_PASS_INFO.headline}
             </p>
             <p className="mt-1 text-xs text-[var(--text-secondary)]">{DAY_PASS_INFO.details}</p>
           </div>
+
           <Link
             href="/free-trial"
-            className="inline-flex h-11 shrink-0 items-center justify-center rounded-full border border-[var(--accent)] px-6 text-xs font-bold text-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--accent-fg)] transition-colors whitespace-nowrap"
+            className="inline-flex h-12 shrink-0 items-center justify-center gap-2 bg-[var(--accent)] px-6 font-mono text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] transition-colors whitespace-nowrap"
           >
-            Book Complimentary Trial
+            <span>Book Free Trial</span>
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </Link>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

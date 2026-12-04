@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Award, MapPin } from 'lucide-react';
+import { ArrowUpRight, Award, MapPin } from 'lucide-react';
 import { TRAINERS, type TrainerProfile } from '@/lib/config/site';
 import { cn } from '@/lib/utils';
 
@@ -28,11 +28,10 @@ export function TrainersDirectory() {
 
   return (
     <div>
-      {/* Specialty Filters */}
       <div
         role="tablist"
         aria-label="Filter trainers by specialty"
-        className="mb-10 flex flex-wrap gap-2"
+        className="mb-10 flex flex-wrap gap-2 border-y border-white/10 py-4"
       >
         {FILTERS.map((filter) => {
           const active = selected === filter;
@@ -44,10 +43,10 @@ export function TrainersDirectory() {
               aria-selected={active}
               onClick={() => setSelected(filter)}
               className={cn(
-                'h-10 rounded-full px-4 text-xs sm:text-sm font-semibold transition-colors',
+                'h-9 px-4 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors',
                 active
-                  ? 'bg-[var(--accent)] text-[var(--accent-fg)]'
-                  : 'border border-[var(--surface-700)] bg-[var(--surface-900)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                  ? 'bg-[var(--accent)] text-[var(--accent-fg)] font-bold'
+                  : 'border border-white/15 bg-[#131311] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               )}
             >
               {filter}
@@ -56,14 +55,13 @@ export function TrainersDirectory() {
         })}
       </div>
 
-      {/* Trainer Grid */}
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        {filtered.map((coach) => (
+      <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+        {filtered.map((coach, idx) => (
           <article
             key={coach.id}
-            className="overflow-hidden rounded-2xl border border-[var(--surface-700)] bg-[var(--surface-900)] flex flex-col"
+            className="border border-white/12 bg-[#131311] flex flex-col"
           >
-            <div className="relative aspect-[16/10] w-full">
+            <div className="relative aspect-[16/10] w-full overflow-hidden">
               <Image
                 src={coach.image}
                 alt={coach.imageAlt}
@@ -74,52 +72,53 @@ export function TrainersDirectory() {
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#121316] via-transparent to-transparent"
+                className="absolute inset-0 bg-gradient-to-t from-[#131311] via-transparent to-transparent"
               />
-              <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs">
-                <span className="inline-flex items-center gap-1 font-medium text-white">
-                  <MapPin className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+              <div className="absolute bottom-3 left-5 right-5 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em]">
+                <span className="inline-flex items-center gap-1 text-white">
+                  <MapPin className="h-3 w-3 text-[var(--accent)]" aria-hidden="true" />
                   <span>{coach.branch}</span>
                 </span>
-                <span className="font-mono font-semibold text-[var(--accent)]">
-                  {coach.experienceYears}+ Years Exp.
+                <span className="text-[var(--accent)] font-bold">
+                  0{idx + 1} · {coach.experienceYears}+ YRS
                 </span>
               </div>
             </div>
 
             <div className="flex flex-1 flex-col justify-between p-6">
               <div>
-                <h2 className="font-display text-2xl font-extrabold text-[var(--text-primary)]">
+                <h2 className="font-display text-3xl font-extrabold uppercase tracking-[0.02em] text-[var(--text-primary)]">
                   {coach.name}
                 </h2>
-                <p className="mt-1 text-xs font-semibold uppercase tracking-[0.06em] text-[var(--accent)]">
+                <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--accent)]">
                   {coach.role}
                 </p>
 
-                <blockquote className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">
+                <blockquote className="mt-4 font-editorial italic text-xl leading-snug text-[var(--text-primary)]/90">
                   &ldquo;{coach.quote}&rdquo;
                 </blockquote>
 
-                <div className="mt-5 space-y-2 border-t border-[var(--surface-700)] pt-4 text-xs">
+                <div className="mt-5 space-y-2 border-t border-white/10 pt-4 text-xs">
                   <div className="flex items-start gap-2 text-[var(--text-primary)]">
                     <Award className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden="true" />
                     <span>{coach.certifications.join(' · ')}</span>
                   </div>
-                  <div className="text-[var(--text-secondary)]">
-                    Specialties: {coach.specialties.join(' · ')}
+                  <div className="font-mono text-[11px] text-[var(--text-secondary)]">
+                    {coach.specialties.join(' · ')}
                   </div>
                 </div>
               </div>
 
-              <div className="mt-6 flex items-center justify-between gap-4 border-t border-[var(--surface-700)] pt-4">
+              <div className="mt-6 flex items-center justify-between gap-4 border-t border-white/10 pt-4">
                 <span className="text-[11px] text-[var(--text-secondary)]">
                   {coach.placeholderNote}
                 </span>
                 <Link
                   href="/free-trial"
-                  className="shrink-0 text-xs font-bold text-[var(--accent)] hover:underline whitespace-nowrap"
+                  className="inline-flex shrink-0 items-center gap-1 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--accent)] hover:underline whitespace-nowrap"
                 >
-                  Train with us →
+                  <span>Book Session</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               </div>
             </div>

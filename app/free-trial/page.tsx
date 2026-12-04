@@ -15,7 +15,7 @@ export const metadata = buildPageMetadata({
 
 export default function FreeTrialPage() {
   return (
-    <div className="bg-[var(--surface-950)] py-14 lg:py-20">
+    <div className="bg-[var(--surface-950)] pt-28 pb-20 lg:pt-36 lg:pb-28">
       <StructuredData
         data={buildBreadcrumbJsonLd([
           { name: 'Home', path: '/' },
@@ -23,15 +23,15 @@ export default function FreeTrialPage() {
         ])}
       />
 
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mb-10">
-          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">
+      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
+        <div className="max-w-3xl mb-12 border-b border-[var(--surface-700)] pb-8">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
             FREE TRIAL BOOKING · UNDER 2 MINUTES
           </p>
-          <h1 className="mt-3 font-display text-3xl font-extrabold tracking-[-0.025em] text-[var(--text-primary)] sm:text-5xl">
-            Experience the floor before you pay a single rupee
+          <h1 className="mt-4 font-display text-5xl font-extrabold uppercase tracking-[-0.02em] text-[var(--text-primary)] sm:text-6xl lg:text-7xl leading-[0.94]">
+            Step onto the floor <span className="font-editorial italic font-normal normal-case">before you pay.</span>
           </h1>
-          <p className="mt-4 text-base text-[var(--text-secondary)] leading-relaxed">
+          <p className="mt-5 text-base text-[var(--text-secondary)] leading-relaxed max-w-2xl">
             Pick your nearest Vicky&apos;s Gym branch and preferred time window. Walk in for a full
             floor tour, equipment trial, and 10-minute form check with a certified coach.
           </p>
@@ -44,8 +44,8 @@ export default function FreeTrialPage() {
           </div>
 
           {/* Desktop / Tablet Trainer Trust Sidebar */}
-          <aside className="lg:col-span-5 space-y-5">
-            <div className="overflow-hidden rounded-2xl border border-[var(--surface-700)] bg-[var(--surface-900)]">
+          <aside className="lg:col-span-5 space-y-6">
+            <div className="overflow-hidden border border-[var(--surface-700)] bg-[var(--surface-900)]">
               <div className="relative aspect-[16/10] w-full">
                 <Image
                   src="/images/coach-session.jpg"
@@ -58,25 +58,25 @@ export default function FreeTrialPage() {
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#121316] via-transparent to-transparent"
+                  className="absolute inset-0 bg-gradient-to-t from-[#131311] via-transparent to-transparent"
                 />
               </div>
-              <div className="p-6 space-y-4">
-                <div className="flex items-center gap-2 text-xs font-mono text-[var(--accent)]">
-                  <Star className="h-4 w-4 fill-current" aria-hidden="true" />
+              <div className="p-6 sm:p-7 space-y-4">
+                <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--accent)]">
+                  <Star className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
                   <span>4.3★ AVERAGE · 245+ REVIEWS</span>
                 </div>
-                <h2 className="font-display text-xl font-bold text-[var(--text-primary)]">
-                  What happens during your free trial
+                <h2 className="font-display text-2xl font-extrabold uppercase text-[var(--text-primary)] leading-none">
+                  What happens during your trial
                 </h2>
-                <ul className="space-y-2.5 text-sm text-[var(--text-secondary)]">
+                <ul className="divide-y divide-[var(--surface-700)] text-sm text-[var(--text-secondary)]">
                   {[
                     'Guided tour of our AC strength floor, cardio studio, turf lane, and steam recovery area.',
                     'Quick movement & goal discussion with a certified floor trainer.',
                     'Full introductory workout — zero hard-sell pressure afterward.',
                     'Honest printed fee sheet starting at ₹3,000/month (₹5,500/quarter).',
                   ].map((point) => (
-                    <li key={point} className="flex items-start gap-2.5">
+                    <li key={point} className="flex items-start gap-3 py-3">
                       <Check
                         className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]"
                         aria-hidden="true"
@@ -88,15 +88,15 @@ export default function FreeTrialPage() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-[var(--surface-700)] bg-[var(--surface-900)] p-6 space-y-3 text-xs text-[var(--text-secondary)]">
-              <div className="flex items-center gap-2 font-semibold text-[var(--text-primary)]">
+            <div className="border border-[var(--surface-700)] bg-[var(--surface-900)] p-6 space-y-3 text-xs text-[var(--text-secondary)]">
+              <div className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--text-primary)]">
                 <Clock className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
                 <span>Open 7 Days a Week</span>
               </div>
               <p className="font-mono tabular-nums text-[var(--text-primary)]">
                 {SITE_CONFIG.hoursSummary}
               </p>
-              <div className="flex items-center gap-2 pt-2 border-t border-[var(--surface-700)]">
+              <div className="flex items-center gap-2 pt-3 border-t border-[var(--surface-700)]">
                 <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--accent)]" aria-hidden="true" />
                 <span>
                   DPDP-aligned privacy: your number is used strictly to confirm your branch trial.

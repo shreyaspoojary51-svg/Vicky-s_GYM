@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ChevronDown, MapPin, Menu, Phone, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Menu, Phone, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { SITE_CONFIG } from '@/lib/config/site';
 import { LOCATIONS } from '@/lib/config/location-data';
@@ -12,6 +12,7 @@ import { cn } from '@/lib/utils';
 
 export function Header() {
   const pathname = usePathname();
+  const isHome = pathname === '/';
   const [scrolled, setScrolled] = useState(false);
   const [locationsOpenPath, setLocationsOpenPath] = useState<string | null>(null);
   const [mobileMenuOpenPath, setMobileMenuOpenPath] = useState<string | null>(null);
@@ -37,7 +38,7 @@ export function Header() {
   };
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => setScrolled(window.scrollY > 36);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -75,38 +76,37 @@ export function Header() {
   }, [mobileMenuOpen]);
 
   const navItems = [
-    { label: 'Pricing', href: '/pricing' },
-    { label: 'Trainers', href: '/trainers' },
-    { label: 'Gallery', href: '/gallery' },
-    { label: 'Blog', href: '/blog' },
+    { label: 'Plans', href: '/pricing' },
+    { label: 'Coaches', href: '/trainers' },
+    { label: 'Floor', href: '/gallery' },
+    { label: 'Journal', href: '/blog' },
   ];
 
   return (
     <header
       className={cn(
-        'sticky top-0 z-40 h-16 w-full transition-colors duration-200',
-        scrolled
-          ? 'bg-[var(--surface-950)]/90 backdrop-blur-md border-b border-[var(--surface-700)]/80'
-          : 'bg-[var(--surface-950)]/75 backdrop-blur-sm border-b border-transparent'
+        'fixed top-0 inset-x-0 z-50 h-16 transition-all duration-300',
+        scrolled || !isHome || mobileMenuOpen
+          ? 'bg-[#0B0B0A]/94 backdrop-blur-md border-b border-white/10'
+          : 'bg-gradient-to-b from-[#0B0B0A]/80 to-transparent border-b border-transparent'
       )}
     >
-      <div className="mx-auto flex h-full max-w-[1280px] items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
-        {/* Zone 1: Brand Wordmark */}
+      <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between gap-6 px-4 sm:px-8 lg:px-12">
+        {/* Zone 1: Monumental Gym Wordmark */}
         <Link
           href="/"
-          className="inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap font-display text-lg font-extrabold tracking-tight text-[var(--text-primary)]"
+          className="inline-flex shrink-0 items-baseline gap-2.5 whitespace-nowrap text-[var(--text-primary)] group"
         >
-          <span
-            aria-hidden="true"
-            className="flex h-7 w-7 items-center justify-center rounded-md bg-[var(--accent)] text-[var(--accent-fg)] font-display text-sm font-black"
-          >
-            V
+          <span className="font-display text-2xl font-extrabold uppercase tracking-[0.14em] leading-none">
+            VICKY&apos;S
           </span>
-          <span>VICKY&apos;S GYM</span>
+          <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--text-secondary)] border-l border-white/20 pl-2.5">
+            GYM · EST. 19
+          </span>
         </Link>
 
-        {/* Zone 2: Desktop Navigation */}
-        <nav aria-label="Primary" className="hidden lg:flex items-center gap-7">
+        {/* Zone 2: Spaced Architectural Navigation */}
+        <nav aria-label="Primary" className="hidden lg:flex items-center gap-8">
           <div className="relative" ref={dropdownRef}>
             <button
               type="button"
@@ -114,16 +114,16 @@ export function Header() {
               aria-expanded={locationsOpen}
               aria-haspopup="true"
               className={cn(
-                'inline-flex items-center gap-1 whitespace-nowrap text-sm font-medium transition-colors py-2',
+                'inline-flex items-center gap-1 whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.16em] transition-colors py-2',
                 pathname.startsWith('/locations')
                   ? 'text-[var(--accent)]'
-                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                  : 'text-[var(--text-primary)]/80 hover:text-[var(--text-primary)]'
               )}
             >
-              <span>Locations</span>
+              <span>Branches</span>
               <ChevronDown
                 className={cn(
-                  'h-4 w-4 transition-transform duration-200',
+                  'h-3.5 w-3.5 transition-transform duration-200',
                   locationsOpen && 'rotate-180'
                 )}
                 aria-hidden="true"
@@ -133,45 +133,48 @@ export function Header() {
             <AnimatePresence>
               {locationsOpen && (
                 <motion.div
-                  initial={{ opacity: 0, y: 8 }}
+                  initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 6 }}
+                  exit={{ opacity: 0, y: 4 }}
                   transition={{ duration: 0.16 }}
-                  className="absolute left-0 top-full mt-2 w-80 rounded-xl border border-[var(--surface-700)] bg-[var(--surface-900)] p-2 shadow-2xl"
+                  className="absolute left-0 top-full mt-2 w-80 border border-white/15 bg-[#0B0B0A] shadow-2xl"
                 >
-                  <div className="px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--text-secondary)]">
-                    Northern Mumbai Branches
+                  <div className="border-b border-white/10 px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--text-secondary)]">
+                    Northern Mumbai Houses
                   </div>
-                  <div className="space-y-1">
-                    {LOCATIONS.map((loc) => (
+                  <div className="divide-y divide-white/10">
+                    {LOCATIONS.map((loc, idx) => (
                       <Link
                         key={loc.slug}
                         href={`/locations/${loc.slug}`}
-                        className="flex items-start gap-2.5 rounded-lg px-3 py-2.5 text-sm hover:bg-[var(--surface-800)] transition-colors"
+                        className="group flex items-start justify-between gap-3 px-4 py-3.5 hover:bg-white/[0.04] transition-colors"
                       >
-                        <MapPin
-                          className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent)]"
-                          aria-hidden="true"
-                        />
                         <div className="min-w-0">
-                          <div className="font-semibold text-[var(--text-primary)]">
-                            {loc.shortName}
+                          <div className="flex items-center gap-2">
+                            <span className="font-mono text-[10px] text-[var(--accent)]">
+                              0{idx + 1}
+                            </span>
+                            <span className="font-display text-base font-bold uppercase tracking-[0.06em] text-[var(--text-primary)] group-hover:text-[var(--accent)] transition-colors">
+                              {loc.shortName}
+                            </span>
                           </div>
-                          <div className="text-xs text-[var(--text-secondary)] truncate">
+                          <div className="mt-0.5 text-xs text-[var(--text-secondary)] truncate">
                             {loc.area} · {loc.hoursWeekday.replace('Mon–Sat: ', '')}
                           </div>
                         </div>
+                        <ArrowUpRight
+                          className="mt-1 h-3.5 w-3.5 shrink-0 text-[var(--text-secondary)] group-hover:text-[var(--accent)]"
+                          aria-hidden="true"
+                        />
                       </Link>
                     ))}
                   </div>
-                  <div className="mt-2 border-t border-[var(--surface-700)] pt-2">
-                    <Link
-                      href="/locations"
-                      className="block rounded-lg px-3 py-2 text-xs font-semibold text-[var(--accent)] hover:bg-[var(--surface-800)] transition-colors"
-                    >
-                      View all branches &amp; catchment map →
-                    </Link>
-                  </div>
+                  <Link
+                    href="/locations"
+                    className="block border-t border-white/10 px-4 py-3 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--accent)] hover:bg-white/[0.04] transition-colors"
+                  >
+                    View All Branches →
+                  </Link>
                 </motion.div>
               )}
             </AnimatePresence>
@@ -184,10 +187,10 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  'whitespace-nowrap text-sm font-medium transition-colors py-2',
+                  'whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.16em] transition-colors py-2',
                   active
                     ? 'text-[var(--accent)]'
-                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                    : 'text-[var(--text-primary)]/80 hover:text-[var(--text-primary)]'
                 )}
               >
                 {item.label}
@@ -196,12 +199,12 @@ export function Header() {
           })}
         </nav>
 
-        {/* Zone 3: Right Actions */}
-        <div className="flex shrink-0 items-center gap-3">
+        {/* Zone 3: Direct Desk Line + Sharp Architectural CTA */}
+        <div className="flex shrink-0 items-center gap-4">
           <a
             href={SITE_CONFIG.primaryPhoneHref}
             onClick={() => trackEvent('call_click', { location: 'header' })}
-            className="hidden xl:inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors font-mono tabular-nums"
+            className="hidden xl:inline-flex items-center gap-1.5 whitespace-nowrap font-mono text-[11px] tracking-[0.08em] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors tabular-nums"
           >
             <Phone className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
             <span>{SITE_CONFIG.primaryPhoneDisplay}</span>
@@ -210,9 +213,10 @@ export function Header() {
           <Link
             href="/free-trial"
             onClick={() => trackEvent('cta_click', { location: 'header_book_trial' })}
-            className="inline-flex h-10 shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[var(--accent)] px-4 sm:px-5 text-xs sm:text-sm font-bold text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] transition-colors"
+            className="group relative inline-flex h-10 shrink-0 items-center justify-center gap-1.5 overflow-hidden bg-[var(--accent)] px-4 sm:px-5 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-fg)] transition-colors hover:bg-[var(--accent-hover)] whitespace-nowrap"
           >
-            Book Free Trial
+            <span>Free Trial</span>
+            <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
           </Link>
 
           <button
@@ -220,7 +224,7 @@ export function Header() {
             onClick={() => setMobileMenuOpen((v) => !v)}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--surface-700)] text-[var(--text-primary)] hover:bg-[var(--surface-800)] lg:hidden transition-colors"
+            className="inline-flex h-10 w-10 items-center justify-center border border-white/15 text-[var(--text-primary)] hover:border-[var(--accent)] lg:hidden transition-colors"
           >
             {mobileMenuOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -231,72 +235,80 @@ export function Header() {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Fullscreen Architectural Mobile Menu */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-x-0 top-16 bottom-0 z-50 overflow-y-auto bg-[var(--surface-950)] border-t border-[var(--surface-700)] px-5 py-6 lg:hidden"
+            transition={{ duration: 0.22 }}
+            className="fixed inset-x-0 top-16 bottom-0 z-50 overflow-y-auto bg-[#0B0B0A] border-t border-white/10 px-6 py-8 lg:hidden"
           >
-            <nav aria-label="Mobile navigation" className="space-y-6">
-              <div>
-                <div className="mb-2 text-xs font-semibold uppercase tracking-[0.08em] text-[var(--text-secondary)]">
-                  Branches
-                </div>
-                <div className="space-y-1.5">
-                  {LOCATIONS.map((loc) => (
-                    <Link
-                      key={loc.slug}
-                      href={`/locations/${loc.slug}`}
-                      className="flex items-center justify-between rounded-xl border border-[var(--surface-700)] bg-[var(--surface-900)] px-4 py-3 text-sm font-semibold text-[var(--text-primary)]"
-                    >
-                      <span>{loc.shortName}</span>
-                      <span className="text-xs text-[var(--text-secondary)]">{loc.area}</span>
-                    </Link>
-                  ))}
-                  <Link
-                    href="/locations"
-                    className="block px-2 py-2 text-sm font-semibold text-[var(--accent)]"
-                  >
-                    All Locations &amp; Directions →
-                  </Link>
-                </div>
-              </div>
-
-              <div className="border-t border-[var(--surface-700)] pt-5 space-y-1">
+            <nav aria-label="Mobile navigation" className="space-y-8 pb-12">
+              <div className="space-y-1 border-b border-white/10 pb-6">
                 {[
-                  { label: 'Pricing & Plans', href: '/pricing' },
-                  { label: 'Certified Trainers', href: '/trainers' },
-                  { label: 'Floor & Equipment Gallery', href: '/gallery' },
+                  { label: 'Membership Plans', href: '/pricing' },
+                  { label: 'Certified Coaches', href: '/trainers' },
+                  { label: 'Floor & Equipment', href: '/gallery' },
                   { label: 'Transformations', href: '/transformations' },
-                  { label: 'Blog & Fitness Guides', href: '/blog' },
-                  { label: 'About Vicky’s Gym', href: '/about' },
+                  { label: 'Fitness Journal', href: '/blog' },
+                  { label: 'Our Story (Est. 2019)', href: '/about' },
                   { label: 'FAQ', href: '/faq' },
-                  { label: 'Contact & Branches', href: '/contact' },
-                ].map((item) => (
+                  { label: 'Contact', href: '/contact' },
+                ].map((item, idx) => (
                   <Link
                     key={item.href}
                     href={item.href}
-                    className="flex min-h-[44px] items-center justify-between rounded-lg px-2 text-base font-medium text-[var(--text-primary)] hover:bg-[var(--surface-800)]"
+                    className="flex min-h-[46px] items-baseline justify-between py-2 border-b border-white/[0.06] last:border-b-0"
                   >
-                    <span>{item.label}</span>
+                    <span className="font-display text-2xl font-bold uppercase tracking-[0.04em] text-[var(--text-primary)]">
+                      {item.label}
+                    </span>
+                    <span className="font-mono text-[10px] text-[var(--text-secondary)]">
+                      0{idx + 1}
+                    </span>
                   </Link>
                 ))}
               </div>
 
-              <div className="border-t border-[var(--surface-700)] pt-5 space-y-3 pb-10">
+              <div>
+                <div className="mb-3 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--accent)]">
+                  Mumbai Branches
+                </div>
+                <div className="divide-y divide-white/10 border-y border-white/10">
+                  {LOCATIONS.map((loc) => (
+                    <Link
+                      key={loc.slug}
+                      href={`/locations/${loc.slug}`}
+                      className="flex items-center justify-between py-3.5 text-sm text-[var(--text-primary)]"
+                    >
+                      <span className="font-semibold">{loc.shortName}</span>
+                      <span className="font-mono text-xs text-[var(--text-secondary)]">
+                        {loc.area}
+                      </span>
+                    </Link>
+                  ))}
+                  <Link
+                    href="/locations"
+                    className="block py-3 font-mono text-xs uppercase tracking-[0.12em] text-[var(--accent)]"
+                  >
+                    All 4+ Mumbai Locations →
+                  </Link>
+                </div>
+              </div>
+
+              <div className="space-y-3">
                 <Link
                   href="/free-trial"
-                  className="flex h-12 w-full items-center justify-center rounded-full bg-[var(--accent)] text-sm font-bold text-[var(--accent-fg)]"
+                  className="flex h-12 w-full items-center justify-center gap-2 bg-[var(--accent)] font-mono text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-fg)]"
                 >
-                  Book Your Free Trial
+                  <span>Book Your Free Trial</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <a
                   href={SITE_CONFIG.primaryPhoneHref}
-                  className="flex h-12 w-full items-center justify-center gap-2 rounded-full border border-[var(--surface-700)] text-sm font-semibold text-[var(--text-primary)] font-mono tabular-nums"
+                  className="flex h-12 w-full items-center justify-center gap-2 border border-white/20 font-mono text-xs font-semibold tracking-[0.08em] text-[var(--text-primary)] tabular-nums"
                 >
                   <Phone className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
                   <span>Call {SITE_CONFIG.primaryPhoneDisplay}</span>

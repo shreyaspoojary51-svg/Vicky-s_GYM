@@ -53,17 +53,17 @@ export default function AboutPage() {
         ]}
       />
 
-      <section className="bg-[var(--surface-950)] py-14 lg:py-22">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 items-center">
+      <section className="bg-[var(--surface-950)] pt-28 pb-20 lg:pt-36 lg:pb-28 border-b border-[var(--surface-700)]">
+        <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 items-center">
             <div className="lg:col-span-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">
-                OUR STORY · SINCE 2019
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+                OUR STORY · OPERATING SINCE 2019
               </p>
-              <h1 className="mt-3 font-display text-4xl font-extrabold tracking-[-0.025em] text-[var(--text-primary)] sm:text-5xl">
-                Northern Mumbai&apos;s serious neighbourhood gym
+              <h1 className="mt-4 font-display text-5xl font-extrabold uppercase tracking-[-0.02em] text-[var(--text-primary)] sm:text-6xl lg:text-7xl leading-[0.94]">
+                Northern Mumbai&apos;s serious <span className="font-editorial italic font-normal normal-case">iron house.</span>
               </h1>
-              <p className="mt-5 text-base leading-relaxed text-[var(--text-secondary)]">
+              <p className="mt-6 text-base leading-relaxed text-[var(--text-secondary)]">
                 Before Vicky&apos;s Gym opened in Dahisar East in 2019, residents had an unfair
                 choice: cramped non-AC rooms with worn-out benches, or expensive corporate
                 franchises demanding ₹20,000+ upfront with aggressive Personal Training upsells.
@@ -76,22 +76,22 @@ export default function AboutPage() {
                 and annual fees.
               </p>
 
-              <div className="mt-7 grid grid-cols-2 gap-4">
-                <div className="rounded-xl border border-[var(--surface-700)] bg-[var(--surface-900)] p-4">
-                  <ShieldCheck className="h-5 w-5 text-[var(--accent)]" aria-hidden="true" />
-                  <div className="mt-2 font-mono text-sm font-bold text-[var(--text-primary)]">
+              <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 border border-[var(--surface-700)] divide-y sm:divide-y-0 sm:divide-x divide-[var(--surface-700)] bg-[var(--surface-900)]">
+                <div className="p-5">
+                  <ShieldCheck className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+                  <div className="mt-3 font-mono text-sm font-bold text-[var(--text-primary)]">
                     TM App ID {SITE_CONFIG.trademark.appId}
                   </div>
-                  <div className="text-xs text-[var(--text-secondary)]">
+                  <div className="mt-1 text-xs text-[var(--text-secondary)]">
                     Registered Class 41 · Valid to {SITE_CONFIG.trademark.validUntil}
                   </div>
                 </div>
-                <div className="rounded-xl border border-[var(--surface-700)] bg-[var(--surface-900)] p-4">
-                  <Award className="h-5 w-5 text-[var(--accent)]" aria-hidden="true" />
-                  <div className="mt-2 font-mono text-sm font-bold text-[var(--text-primary)]">
+                <div className="p-5">
+                  <Award className="h-4 w-4 text-[var(--accent)]" aria-hidden="true" />
+                  <div className="mt-3 font-mono text-sm font-bold text-[var(--text-primary)]">
                     4.3★ Network Rating
                   </div>
-                  <div className="text-xs text-[var(--text-secondary)]">
+                  <div className="mt-1 text-xs text-[var(--text-secondary)]">
                     245+ public reviews across Mumbai directories
                   </div>
                 </div>
@@ -99,65 +99,74 @@ export default function AboutPage() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[var(--surface-700)]">
+              <div className="relative aspect-[4/3] overflow-hidden border border-[var(--surface-700)] bg-[var(--surface-900)]">
                 <Image
                   src="/images/hero-gym-floor.jpg"
                   alt="Vicky's Gym flagship air-conditioned training floor in Dahisar East"
                   fill
+                  priority
                   sizes="(max-width: 1024px) 100vw, 50vw"
                   referrerPolicy="no-referrer"
                   className="object-cover"
                 />
+                <div className="absolute bottom-3 left-3 bg-[#0B0B0A]/85 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--text-primary)] border border-white/10">
+                  FLAGSHIP FLOOR · DAHISAR EAST
+                </div>
               </div>
             </div>
           </div>
+        </div>
+      </section>
 
-          {/* Timeline */}
-          <div className="mt-20 border-t border-[var(--surface-700)] pt-14">
-            <h2 className="font-display text-2xl font-extrabold text-[var(--text-primary)] sm:text-3xl mb-10">
-              How we grew from one Dahisar floor to a multi-branch brand
+      {/* Timeline — Warm Chalk-Bone Editorial Paper Chapter */}
+      <section className="bg-[var(--paper-100)] text-[var(--paper-ink)] py-20 lg:py-28 border-b border-[var(--paper-rule)]">
+        <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
+          <div className="max-w-3xl mb-14">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+              2019 — PRESENT · CHRONOLOGY
+            </p>
+            <h2 className="mt-3 font-display text-4xl font-extrabold uppercase tracking-[-0.015em] text-[var(--paper-ink)] sm:text-5xl leading-[0.96]">
+              From one Dahisar floor to a <span className="font-editorial italic font-normal normal-case">multi-branch brand.</span>
             </h2>
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-              {TIMELINE.map((step) => (
-                <div
-                  key={step.year}
-                  className="rounded-2xl border border-[var(--surface-700)] bg-[var(--surface-900)] p-6"
-                >
-                  <div className="font-mono text-2xl font-bold text-[var(--accent)]">
-                    {step.year}
-                  </div>
-                  <h3 className="mt-3 font-display text-lg font-bold text-[var(--text-primary)]">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">
-                    {step.detail}
-                  </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-[var(--paper-ink)] divide-y md:divide-y-0 md:divide-x divide-[var(--paper-rule)]">
+            {TIMELINE.map((step) => (
+              <div key={step.year} className="py-8 md:px-6 first:md:pl-0 last:md:pr-0">
+                <div className="font-display text-5xl font-extrabold text-[var(--accent)] leading-none tabular-nums">
+                  {step.year}
                 </div>
-              ))}
-            </div>
+                <h3 className="mt-4 font-display text-2xl font-extrabold uppercase text-[var(--paper-ink)] leading-tight">
+                  {step.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-[var(--paper-muted)]">
+                  {step.detail}
+                </p>
+              </div>
+            ))}
           </div>
 
           {/* Values Strip */}
-          <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-2">
-            <div className="rounded-2xl border border-[var(--surface-700)] bg-[var(--surface-900)] p-6 flex items-start gap-4">
-              <Users className="h-6 w-6 shrink-0 text-[var(--accent)]" aria-hidden="true" />
+          <div className="mt-14 grid grid-cols-1 md:grid-cols-2 border border-[var(--paper-rule)] divide-y md:divide-y-0 md:divide-x divide-[var(--paper-rule)] bg-[var(--paper-200)]/45">
+            <div className="p-7 flex items-start gap-4">
+              <Users className="h-5 w-5 shrink-0 text-[var(--accent)] mt-1" aria-hidden="true" />
               <div>
-                <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
+                <h3 className="font-display text-2xl font-extrabold uppercase text-[var(--paper-ink)] leading-none">
                   Welcoming for first-timers &amp; women
                 </h3>
-                <p className="mt-1 text-sm text-[var(--text-secondary)]">
+                <p className="mt-2 text-sm text-[var(--paper-muted)] leading-relaxed">
                   Respectful floor culture, attentive trainers, dedicated ladies changing rooms, and
                   zero ego lifting tolerance.
                 </p>
               </div>
             </div>
-            <div className="rounded-2xl border border-[var(--surface-700)] bg-[var(--surface-900)] p-6 flex items-start gap-4">
-              <MapPin className="h-6 w-6 shrink-0 text-[var(--accent)]" aria-hidden="true" />
+            <div className="p-7 flex items-start gap-4">
+              <MapPin className="h-5 w-5 shrink-0 text-[var(--accent)] mt-1" aria-hidden="true" />
               <div>
-                <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">
+                <h3 className="font-display text-2xl font-extrabold uppercase text-[var(--paper-ink)] leading-none">
                   Rooted in northern Mumbai
                 </h3>
-                <p className="mt-1 text-sm text-[var(--text-secondary)]">
+                <p className="mt-2 text-sm text-[var(--paper-muted)] leading-relaxed">
                   Conveniently placed along Dahisar East (Kokanipada, C.S. Road, Maratha Colony),
                   Dahisar West, and Malad East so your gym is always 5–10 minutes from home.
                 </p>

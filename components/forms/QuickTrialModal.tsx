@@ -121,42 +121,42 @@ export function QuickTrialModal() {
           />
 
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 12 }}
+            initial={{ opacity: 0, scale: 0.98, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 12 }}
+            exit={{ opacity: 0, scale: 0.98, y: 12 }}
             transition={{ duration: 0.2 }}
-            className="relative z-10 w-full max-w-md rounded-2xl border border-[var(--surface-700)] bg-[var(--surface-900)] p-6 shadow-2xl"
+            className="relative z-10 w-full max-w-md border border-[var(--surface-700)] bg-[var(--surface-900)] p-6 sm:p-7 shadow-2xl"
           >
-            <div className="flex items-start justify-between gap-4 mb-5">
+            <div className="flex items-start justify-between gap-4 pb-5 mb-6 border-b border-[var(--surface-700)]">
               <div>
+                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--accent)]">
+                  30-SECOND PASS · ZERO OBLIGATION
+                </p>
                 <h2
                   id="quick-trial-title"
-                  className="font-display text-xl font-extrabold text-[var(--text-primary)]"
+                  className="mt-1.5 font-display text-3xl font-extrabold uppercase tracking-[-0.01em] text-[var(--text-primary)] leading-none"
                 >
-                  Quick Free Trial Slot
+                  Book Your <span className="font-editorial italic font-normal normal-case">Free Trial</span>
                 </h2>
-                <p className="mt-1 text-sm text-[var(--text-secondary)]">
-                  30-second booking — zero obligation, walk in and tour the floor.
-                </p>
               </div>
               <button
                 type="button"
                 onClick={handleClose}
                 aria-label="Close modal"
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--surface-700)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-[var(--surface-700)] text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--text-primary)] transition-colors"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
             {result ? (
-              <div className="space-y-4 py-2">
+              <div className="space-y-5 py-2">
                 <div className="flex items-center gap-2.5 text-[var(--success)]">
-                  <CheckCircle2 className="h-6 w-6 shrink-0" aria-hidden="true" />
-                  <span className="font-display text-lg font-bold text-[var(--text-primary)]">
+                  <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
+                  <span className="font-display text-2xl font-bold uppercase tracking-[0.02em] text-[var(--text-primary)]">
                     {result.duplicate
-                      ? 'We already have your trial request!'
-                      : `You’re booked, ${result.fullName}!`}
+                      ? 'Trial Already Reserved'
+                      : `You’re On The List, ${result.fullName}`}
                   </span>
                 </div>
                 <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
@@ -167,7 +167,7 @@ export function QuickTrialModal() {
                   href={result.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#25D366] text-sm font-bold text-[#052410]"
+                  className="flex h-12 w-full items-center justify-center gap-2 bg-[#25D366] font-mono text-xs font-bold uppercase tracking-[0.12em] text-[#052410] hover:opacity-95 transition-opacity"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   <span>Confirm Faster on WhatsApp</span>
@@ -175,7 +175,7 @@ export function QuickTrialModal() {
                 <button
                   type="button"
                   onClick={handleClose}
-                  className="w-full py-2 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                  className="w-full py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 >
                   Close window
                 </button>
@@ -191,7 +191,7 @@ export function QuickTrialModal() {
                 <div>
                   <label
                     htmlFor="quick-name"
-                    className="block text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-secondary)] mb-1.5"
+                    className="block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--text-secondary)] mb-1.5"
                   >
                     Full Name
                   </label>
@@ -201,7 +201,7 @@ export function QuickTrialModal() {
                     autoComplete="name"
                     placeholder="e.g., Rohit Sharma"
                     aria-invalid={Boolean(errors.fullName)}
-                    className="h-11 w-full rounded-xl border border-[var(--surface-700)] bg-[var(--surface-950)] px-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/60 focus:border-[var(--accent)] focus:outline-none"
+                    className="h-11 w-full border border-[var(--surface-700)] bg-[var(--surface-950)] px-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/50 focus:border-[var(--accent)] focus:outline-none"
                     {...register('fullName')}
                   />
                   {errors.fullName && (
@@ -214,7 +214,7 @@ export function QuickTrialModal() {
                 <div>
                   <label
                     htmlFor="quick-phone"
-                    className="block text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-secondary)] mb-1.5"
+                    className="block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--text-secondary)] mb-1.5"
                   >
                     10-Digit Mobile (WhatsApp)
                   </label>
@@ -225,7 +225,7 @@ export function QuickTrialModal() {
                     autoComplete="tel"
                     placeholder="98334 87070"
                     aria-invalid={Boolean(errors.phone)}
-                    className="h-11 w-full rounded-xl border border-[var(--surface-700)] bg-[var(--surface-950)] px-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/60 focus:border-[var(--accent)] focus:outline-none font-mono tabular-nums"
+                    className="h-11 w-full border border-[var(--surface-700)] bg-[var(--surface-950)] px-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/50 focus:border-[var(--accent)] focus:outline-none font-mono tabular-nums"
                     {...register('phone')}
                   />
                   {errors.phone && (
@@ -238,13 +238,13 @@ export function QuickTrialModal() {
                 <div>
                   <label
                     htmlFor="quick-branch"
-                    className="block text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-secondary)] mb-1.5"
+                    className="block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--text-secondary)] mb-1.5"
                   >
                     Preferred Branch
                   </label>
                   <select
                     id="quick-branch"
-                    className="h-11 w-full rounded-xl border border-[var(--surface-700)] bg-[var(--surface-950)] px-3.5 text-sm text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
+                    className="h-11 w-full border border-[var(--surface-700)] bg-[var(--surface-950)] px-3.5 text-sm text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
                     {...register('branch')}
                   >
                     {BRANCH_OPTIONS.map((branch) => (
@@ -255,10 +255,10 @@ export function QuickTrialModal() {
                   </select>
                 </div>
 
-                <label className="flex items-start gap-2.5 text-xs text-[var(--text-secondary)] cursor-pointer">
+                <label className="flex items-start gap-2.5 text-xs text-[var(--text-secondary)] cursor-pointer pt-1">
                   <input
                     type="checkbox"
-                    className="mt-0.5 h-4 w-4 rounded accent-[var(--accent)]"
+                    className="mt-0.5 h-4 w-4 accent-[var(--accent)]"
                     {...register('consent')}
                   />
                   <span>
@@ -275,7 +275,7 @@ export function QuickTrialModal() {
                 {serverError && (
                   <p
                     role="alert"
-                    className="rounded-lg border border-[var(--error)]/40 bg-[var(--error)]/10 px-3 py-2 text-xs text-[var(--error)]"
+                    className="border border-[var(--error)]/40 bg-[var(--error)]/10 px-3 py-2 text-xs text-[var(--error)]"
                   >
                     {serverError}
                   </p>
@@ -284,7 +284,7 @@ export function QuickTrialModal() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[var(--accent)] text-sm font-bold text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] disabled:opacity-60 transition-colors"
+                  className="flex h-12 w-full items-center justify-center gap-2 bg-[var(--accent)] font-mono text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] disabled:opacity-60 transition-colors"
                 >
                   {isSubmitting ? (
                     <>
@@ -292,7 +292,7 @@ export function QuickTrialModal() {
                       <span>Confirming Slot...</span>
                     </>
                   ) : (
-                    <span>Book Free Trial</span>
+                    <span>Reserve Free Trial</span>
                   )}
                 </button>
               </form>

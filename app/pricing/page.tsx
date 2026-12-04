@@ -40,16 +40,16 @@ export default function PricingPage() {
         ]}
       />
 
-      <section className="bg-[var(--surface-950)] pt-14 pb-4 lg:pt-20">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">
-              MEMBERSHIP PLANS · ZERO HIDDEN FEES
+      <section className="bg-[var(--surface-950)] pt-28 pb-12 lg:pt-36 lg:pb-16 border-b border-[var(--surface-700)]">
+        <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
+          <div className="max-w-3xl">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+              MEMBERSHIP LEDGER · ZERO HIDDEN FEES
             </p>
-            <h1 className="mt-3 font-display text-4xl font-extrabold tracking-[-0.025em] text-[var(--text-primary)] sm:text-5xl">
-              Clear pricing from ₹917/month
+            <h1 className="mt-4 font-display text-5xl font-extrabold uppercase tracking-[-0.02em] text-[var(--text-primary)] sm:text-6xl lg:text-7xl leading-[0.94]">
+              Clear pricing from <span className="font-editorial italic font-normal normal-case">₹917/month.</span>
             </h1>
-            <p className="mt-4 text-base text-[var(--text-secondary)] leading-relaxed">
+            <p className="mt-5 text-base text-[var(--text-secondary)] leading-relaxed max-w-2xl">
               Every tier gives you full access to our AC floors, heavy weights, cardio studio, and
               certified floor coaches. Start with a free trial first — pay only when you love the
               vibe.
@@ -63,33 +63,43 @@ export default function PricingPage() {
       {/* Full Inclusions Matrix */}
       <section
         aria-labelledby="compare-heading"
-        className="bg-[var(--surface-900)] py-16 lg:py-24 border-t border-[var(--surface-700)]"
+        className="bg-[var(--surface-950)] py-20 lg:py-28 border-t border-[var(--surface-700)]"
       >
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-          <h2
-            id="compare-heading"
-            className="font-display text-2xl font-extrabold text-[var(--text-primary)] sm:text-3xl mb-8"
-          >
-            What&apos;s included in each membership tier
-          </h2>
+        <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
+          <div className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--accent)]">
+                SIDE-BY-SIDE MATRIX
+              </p>
+              <h2
+                id="compare-heading"
+                className="mt-2 font-display text-4xl font-extrabold uppercase tracking-[-0.015em] text-[var(--text-primary)] sm:text-5xl leading-none"
+              >
+                Included in every tier
+              </h2>
+            </div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--text-secondary)]">
+              UPI · CARDS · CASH AT DESK
+            </p>
+          </div>
 
-          <div className="overflow-x-auto rounded-2xl border border-[var(--surface-700)] bg-[var(--surface-950)]">
+          <div className="overflow-x-auto border border-[var(--surface-700)] bg-[var(--surface-900)]">
             <table className="w-full min-w-[640px] border-collapse text-left text-sm">
               <thead>
-                <tr className="border-b border-[var(--surface-700)] text-xs uppercase tracking-[0.06em] text-[var(--text-secondary)]">
-                  <th className="py-4 px-5 font-semibold">Facility / Benefit</th>
-                  <th className="py-4 px-4 font-mono text-center">Monthly (₹3,000)</th>
-                  <th className="py-4 px-4 font-mono text-center text-[var(--accent)]">
+                <tr className="border-b border-[var(--surface-700)] font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--text-secondary)] bg-[var(--surface-950)]">
+                  <th className="py-4 px-6 font-semibold">Facility / Benefit</th>
+                  <th className="py-4 px-4 text-center">Monthly (₹3,000)</th>
+                  <th className="py-4 px-4 text-center text-[var(--accent)]">
                     Quarterly (₹5,500)
                   </th>
-                  <th className="py-4 px-4 font-mono text-center">Half-Yearly (₹8,000)</th>
-                  <th className="py-4 px-4 font-mono text-center">Annual (₹11,000)</th>
+                  <th className="py-4 px-4 text-center">Half-Yearly (₹8,000)</th>
+                  <th className="py-4 px-4 text-center">Annual (₹11,000)</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--surface-700)]">
                 {COMPARISON_ROWS.map((row) => (
-                  <tr key={row.feature} className="hover:bg-[var(--surface-900)]/60">
-                    <td className="py-4 px-5 font-medium text-[var(--text-primary)]">
+                  <tr key={row.feature} className="hover:bg-[var(--surface-800)]/50 transition-colors">
+                    <td className="py-4 px-6 font-medium text-[var(--text-primary)]">
                       {row.feature}
                     </td>
                     {[row.m, row.q, row.h, row.a].map((included, idx) => (

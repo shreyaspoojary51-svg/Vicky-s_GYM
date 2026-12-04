@@ -61,23 +61,23 @@ export function ContactForm() {
     return (
       <div
         role="status"
-        className="rounded-2xl border border-[var(--accent)]/60 bg-[var(--surface-900)] p-7 space-y-4"
+        className="border border-[var(--accent)] bg-[var(--surface-900)] p-7 sm:p-8 space-y-5"
       >
         <div className="flex items-center gap-2.5 text-[var(--success)]">
-          <CheckCircle2 className="h-6 w-6" aria-hidden="true" />
-          <h3 className="font-display text-xl font-bold text-[var(--text-primary)]">
-            Message received, {successInfo.name}
+          <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
+          <h3 className="font-display text-2xl font-extrabold uppercase tracking-[0.01em] text-[var(--text-primary)]">
+            Message Received, {successInfo.name}
           </h3>
         </div>
-        <p className="text-sm text-[var(--text-secondary)]">
+        <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
           Our branch coordinator will call or WhatsApp you back shortly during open hours.
         </p>
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap items-center gap-3 pt-1">
           <a
             href={successInfo.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-11 items-center gap-2 rounded-full bg-[#25D366] px-5 text-xs font-bold text-[#052410]"
+            className="inline-flex h-11 items-center gap-2 bg-[#25D366] px-5 font-mono text-xs font-bold uppercase tracking-[0.12em] text-[#052410]"
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
             <span>Continue on WhatsApp</span>
@@ -85,7 +85,7 @@ export function ContactForm() {
           <button
             type="button"
             onClick={() => setSuccessInfo(null)}
-            className="text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] px-3"
+            className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--text-secondary)] hover:text-[var(--text-primary)] px-3 py-2"
           >
             Send another message
           </button>
@@ -98,7 +98,7 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="rounded-2xl border border-[var(--surface-700)] bg-[var(--surface-900)] p-6 sm:p-8 space-y-4"
+      className="border border-[var(--surface-700)] bg-[var(--surface-900)] p-6 sm:p-8 space-y-5"
     >
       <div className="hidden" aria-hidden="true">
         <input tabIndex={-1} autoComplete="off" {...register('website')} />
@@ -107,7 +107,7 @@ export function ContactForm() {
       <div>
         <label
           htmlFor="contact-name"
-          className="block text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-secondary)] mb-1.5"
+          className="block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--text-secondary)] mb-1.5"
         >
           Your Name
         </label>
@@ -115,7 +115,7 @@ export function ContactForm() {
           id="contact-name"
           type="text"
           placeholder="Your full name"
-          className="h-11 w-full rounded-xl border border-[var(--surface-700)] bg-[var(--surface-950)] px-3.5 text-sm text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
+          className="h-11 w-full border border-[var(--surface-700)] bg-[var(--surface-950)] px-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/50 focus:border-[var(--accent)] focus:outline-none"
           {...register('fullName')}
         />
         {errors.fullName && (
@@ -129,7 +129,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="contact-phone"
-            className="block text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-secondary)] mb-1.5"
+            className="block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--text-secondary)] mb-1.5"
           >
             Mobile Number
           </label>
@@ -138,7 +138,7 @@ export function ContactForm() {
             type="tel"
             inputMode="tel"
             placeholder="98334 87070"
-            className="h-11 w-full rounded-xl border border-[var(--surface-700)] bg-[var(--surface-950)] px-3.5 text-sm text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none font-mono tabular-nums"
+            className="h-11 w-full border border-[var(--surface-700)] bg-[var(--surface-950)] px-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/50 focus:border-[var(--accent)] focus:outline-none font-mono tabular-nums"
             {...register('phone')}
           />
           {errors.phone && (
@@ -151,13 +151,13 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="contact-branch"
-            className="block text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-secondary)] mb-1.5"
+            className="block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--text-secondary)] mb-1.5"
           >
             Branch
           </label>
           <select
             id="contact-branch"
-            className="h-11 w-full rounded-xl border border-[var(--surface-700)] bg-[var(--surface-950)] px-3.5 text-sm text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
+            className="h-11 w-full border border-[var(--surface-700)] bg-[var(--surface-950)] px-3.5 text-sm text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
             {...register('branch')}
           >
             {BRANCH_OPTIONS.map((b) => (
@@ -172,7 +172,7 @@ export function ContactForm() {
       <div>
         <label
           htmlFor="contact-message"
-          className="block text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-secondary)] mb-1.5"
+          className="block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--text-secondary)] mb-1.5"
         >
           Question or Message
         </label>
@@ -180,7 +180,7 @@ export function ContactForm() {
           id="contact-message"
           rows={4}
           placeholder="Ask about ladies batch timings, personal training packages, or corporate memberships..."
-          className="w-full rounded-xl border border-[var(--surface-700)] bg-[var(--surface-950)] p-3.5 text-sm text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
+          className="w-full border border-[var(--surface-700)] bg-[var(--surface-950)] p-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/50 focus:border-[var(--accent)] focus:outline-none"
           {...register('message')}
         />
         {errors.message && (
@@ -193,14 +193,14 @@ export function ContactForm() {
       <label className="flex items-start gap-2.5 text-xs text-[var(--text-secondary)] cursor-pointer">
         <input
           type="checkbox"
-          className="mt-0.5 h-4 w-4 rounded accent-[var(--accent)]"
+          className="mt-0.5 h-4 w-4 accent-[var(--accent)]"
           {...register('consent')}
         />
         <span>I agree to receive a response from Vicky&apos;s Gym via phone or WhatsApp.</span>
       </label>
 
       {serverError && (
-        <p role="alert" className="text-xs text-[var(--error)]">
+        <p role="alert" className="border border-[var(--error)]/40 bg-[var(--error)]/10 px-3 py-2 text-xs text-[var(--error)]">
           {serverError}
         </p>
       )}
@@ -208,7 +208,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[var(--accent)] text-sm font-bold text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] disabled:opacity-60 transition-colors"
+        className="inline-flex h-12 w-full items-center justify-center gap-2 bg-[var(--accent)] font-mono text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] disabled:opacity-60 transition-colors"
       >
         {isSubmitting ? (
           <>

@@ -7,6 +7,7 @@ import {
   useReducedMotion,
   useScroll,
   useSpring,
+  useTransform,
 } from 'motion/react';
 
 export const ARCHITECTURAL_EASE = [0.22, 1, 0.36, 1] as const;
@@ -15,8 +16,8 @@ export function ScrollProgressBar() {
   const { scrollYProgress } = useScroll();
   const prefersReduced = useReducedMotion();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 30,
+    stiffness: 160,
+    damping: 32,
     restDelta: 0.001,
   });
 
@@ -38,7 +39,7 @@ interface RevealProps {
   y?: number;
 }
 
-export function Reveal({ children, className, delay = 0, y = 24 }: RevealProps) {
+export function Reveal({ children, className, delay = 0, y = 26 }: RevealProps) {
   const prefersReduced = useReducedMotion();
 
   if (prefersReduced) {
@@ -49,8 +50,8 @@ export function Reveal({ children, className, delay = 0, y = 24 }: RevealProps) 
     <motion.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.55, delay, ease: ARCHITECTURAL_EASE }}
+      viewport={{ once: true, amount: 0.14 }}
+      transition={{ duration: 0.65, delay, ease: ARCHITECTURAL_EASE }}
       className={className}
     >
       {children}
@@ -58,17 +59,80 @@ export function Reveal({ children, className, delay = 0, y = 24 }: RevealProps) 
   );
 }
 
-interface StaggerContainerProps {
+/**
+ * Masked editorial line reveal (inspired by ERA Residence / Lusion / Oryzo).
+ */
+export function MaskedLine({
+  children,
+  className,
+  delay = 0,
+}: {
   children: React.ReactNode;
   className?: string;
-  staggerDelay?: number;
+  delay?: number;
+}) {
+  const prefersReduced = useReducedMotion();
+
+  if (prefersReduced) {
+    return <div className={className}>{children}</div>;
+  }
+
+  return (
+    <div className="overflow-hidden">
+      <motion.div
+        initial={{ y: '108%', opacity: 0.2 }}
+        whileInView={{ y: '0%', opacity: 1 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: 0.72, delay, ease: ARCHITECTURAL_EASE }}
+        className={className}
+      >
+        {children}
+      </motion.div>
+    </div>
+  );
+}
+
+/**
+ * Scroll-scrubbed parallax frame for editorial gym photography.
+ */
+export function ParallaxImageFrame({
+  children,
+  className,
+  offset = 36,
+}: {
+  children: React.ReactNode;
+  className?: string;
+  offset?: number;
+}) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const prefersReduced = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start end', 'end start'],
+  });
+  const y = useTransform(scrollYProgress, [0, 1], [-offset, offset]);
+
+  return (
+    <div ref={ref} className={`relative overflow-hidden ${className ?? ''}`}>
+      <motion.div
+        style={prefersReduced ? undefined : { y }}
+        className="relative h-[114%] -top-[7%] w-full"
+      >
+        {children}
+      </motion.div>
+    </div>
+  );
 }
 
 export function StaggerContainer({
   children,
   className,
   staggerDelay = 0.08,
-}: StaggerContainerProps) {
+}: {
+  children: React.ReactNode;
+  className?: string;
+  staggerDelay?: number;
+}) {
   const prefersReduced = useReducedMotion();
 
   if (prefersReduced) {
@@ -111,11 +175,11 @@ export function StaggerItem({
   return (
     <motion.div
       variants={{
-        hidden: { opacity: 0, y: 20 },
+        hidden: { opacity: 0, y: 22 },
         visible: {
           opacity: 1,
           y: 0,
-          transition: { duration: 0.48, ease: ARCHITECTURAL_EASE },
+          transition: { duration: 0.58, ease: ARCHITECTURAL_EASE },
         },
       }}
       className={className}
@@ -125,19 +189,17 @@ export function StaggerItem({
   );
 }
 
-interface AnimatedCounterProps {
-  value: number;
-  suffix?: string;
-  decimals?: number;
-  className?: string;
-}
-
 export function AnimatedCounter({
   value,
   suffix = '',
   decimals = 0,
   className,
-}: AnimatedCounterProps) {
+}: {
+  value: number;
+  suffix?: string;
+  decimals?: number;
+  className?: string;
+}) {
   const ref = useRef<HTMLSpanElement | null>(null);
   const isInView = useInView(ref, { once: true, amount: 0.5 });
   const prefersReduced = useReducedMotion();
@@ -148,7 +210,7 @@ export function AnimatedCounter({
       return;
     }
 
-    const durationMs = 1100;
+    const durationMs = 1150;
     const start = performance.now();
     let frameId = 0;
 

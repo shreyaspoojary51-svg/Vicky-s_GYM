@@ -3,71 +3,58 @@
 
 :root,
 [data-theme="dark"] {
-  --surface-950: #0A0A0B;
-  --surface-900: #121316;
-  --surface-800: #1C1E24;
-  --surface-700: #272A33;
-  --text-primary: #F5F5F0;
-  --text-secondary: #A8ACB6;
-  --accent: #CCFF00;
-  --accent-fg: #0A0A0B;
-  --accent-hover: #B3E600;
-  --accent-glow: rgba(204, 255, 0, 0.25);
+  /* Obsidian Iron Surfaces */
+  --surface-950: #0B0B0A;
+  --surface-900: #131311;
+  --surface-800: #1C1C19;
+  --surface-700: #2C2B27;
+
+  /* Warm Chalk-Bone Editorial Paper Surfaces (ERA / Pasqua contrast chapters) */
+  --paper-100: #F2EFE9;
+  --paper-200: #E6E1D7;
+  --paper-ink: #10100E;
+  --paper-muted: #5A574F;
+  --paper-rule: #CFC9BC;
+
+  /* Primary Text on Dark */
+  --text-primary: #F4F1EA;
+  --text-secondary: #A6A298;
+
+  /* Default Bespoke Gym Accent: Forge Ember (Zero AI-Neon Slop) */
+  --accent: #E84C1E;
+  --accent-fg: #F8F6F2;
+  --accent-hover: #FF5D2E;
+  --accent-glow: rgba(232, 76, 30, 0.22);
+
   --success: #22C55E;
-  --warning: #F59E0B;
+  --warning: #D97706;
   --error: #EF4444;
 }
 
-[data-theme="light"] {
-  --surface-950: #F7F7F5;
-  --surface-900: #FFFFFF;
-  --surface-800: #EFEFEC;
-  --surface-700: #D8D8D2;
-  --text-primary: #0F1013;
-  --text-secondary: #4B4F5A;
-  --accent: #CCFF00;
-  --accent-fg: #0A0A0B;
-  --accent-hover: #B3E600;
-  --accent-glow: rgba(204, 255, 0, 0.25);
-  --success: #16A34A;
-  --warning: #D97706;
-  --error: #DC2626;
+[data-accent="ember"] {
+  --accent: #E84C1E;
+  --accent-fg: #F8F6F2;
+  --accent-hover: #FF5D2E;
+  --accent-glow: rgba(232, 76, 30, 0.22);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --surface-950: #0A0A0B;
-    --surface-900: #121316;
-    --surface-800: #1C1E24;
-    --surface-700: #272A33;
-    --text-primary: #F5F5F0;
-    --text-secondary: #A8ACB6;
-  }
+[data-accent="brass"] {
+  --accent: #D4A853;
+  --accent-fg: #0B0B0A;
+  --accent-hover: #E3BA68;
+  --accent-glow: rgba(212, 168, 83, 0.24);
 }
 
 [data-accent="volt"] {
   --accent: #CCFF00;
-  --accent-fg: #0A0A0B;
-  --accent-hover: #B3E600;
-  --accent-glow: rgba(204, 255, 0, 0.25);
-}
-
-[data-accent="cyan"] {
-  --accent: #00F0FF;
-  --accent-fg: #0A0A0B;
-  --accent-hover: #00D9E6;
-  --accent-glow: rgba(0, 240, 255, 0.25);
-}
-
-[data-accent="ember"] {
-  --accent: #FF5C00;
-  --accent-fg: #0A0A0B;
-  --accent-hover: #E65300;
-  --accent-glow: rgba(255, 92, 0, 0.28);
+  --accent-fg: #0B0B0A;
+  --accent-hover: #B8E600;
+  --accent-glow: rgba(204, 255, 0, 0.22);
 }
 
 @theme inline {
-  --font-display: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-barlow-condensed), system-ui, -apple-system, sans-serif;
+  --font-editorial: var(--font-instrument-serif), Georgia, serif;
   --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 }
@@ -85,28 +72,56 @@ body {
   font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
   font-size: 16px;
   line-height: 1.6;
-  letter-spacing: 0.005em;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 h1, h2, h3, h4, .font-display {
-  font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-barlow-condensed), system-ui, -apple-system, sans-serif;
   text-wrap: balance;
+}
+
+.font-editorial {
+  font-family: var(--font-instrument-serif), Georgia, serif;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Focus visibility for WCAG 2.2 AA */
+/* Tactile analog film grain overlay (Pasqua / architectural print feel) */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+}
+
+/* Smooth architectural marquee */
+@keyframes gym-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-gym-marquee {
+  display: flex;
+  width: max-content;
+  animation: gym-marquee 38s linear infinite;
+}
+
+.animate-gym-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* WCAG 2.2 AA focus visibility */
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
-/* Skip link for keyboard navigation */
+/* Skip link */
 .skip-link {
   position: absolute;
   top: -120px;
@@ -116,7 +131,6 @@ h1, h2, h3, h4, .font-display {
   background-color: var(--accent);
   color: var(--accent-fg);
   font-weight: 700;
-  border-radius: 9999px;
   transition: top 150ms ease;
 }
 
@@ -124,7 +138,7 @@ h1, h2, h3, h4, .font-display {
   top: 16px;
 }
 
-/* Respect user motion preferences globally */
+/* Respect prefers-reduced-motion globally */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -134,12 +148,7 @@ h1, h2, h3, h4, .font-display {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-/* Subtle architectural grid texture */
-.bg-architectural-grid {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 64px 64px;
+  .animate-gym-marquee {
+    animation: none !important;
+  }
 }

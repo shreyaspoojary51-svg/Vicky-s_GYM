@@ -21,19 +21,19 @@ export default function TransformationsPage() {
           { name: 'Transformations', path: '/transformations' },
         ])}
       />
-      <section className="bg-[var(--surface-950)] pt-14 pb-4 lg:pt-20">
-        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--accent)]">
+      <section className="bg-[var(--surface-950)] pt-28 pb-6 lg:pt-36">
+        <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10">
+          <div className="max-w-3xl">
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
               PROGRESS BUILT SAFELY · DEMO SHOWCASE
             </p>
-            <h1 className="mt-3 font-display text-4xl font-extrabold tracking-[-0.025em] text-[var(--text-primary)] sm:text-5xl">
-              Sustainable transformations, not 30-day gimmicks
+            <h1 className="mt-4 font-display text-5xl font-extrabold uppercase tracking-[-0.02em] text-[var(--text-primary)] sm:text-6xl lg:text-7xl leading-[0.94]">
+              Sustainable change, <span className="font-editorial italic font-normal normal-case">not 30-day gimmicks.</span>
             </h1>
-            <p className="mt-4 text-base text-[var(--text-secondary)] leading-relaxed">
+            <p className="mt-5 text-base text-[var(--text-secondary)] leading-relaxed max-w-2xl">
               Consistent strength training, practical Indian home nutrition, and attentive floor
               coaching deliver lasting results. See our{' '}
-              <Link href="/disclaimer" className="text-[var(--accent)] underline underline-offset-2">
+              <Link href="/disclaimer" className="text-[var(--accent)] underline underline-offset-4">
                 Health &amp; Fitness Disclaimer
               </Link>{' '}
               for full safety guidance.

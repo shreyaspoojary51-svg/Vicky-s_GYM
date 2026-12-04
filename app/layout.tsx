@@ -1,19 +1,31 @@
 import type { Metadata } from 'next';
-import { Manrope, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
+import {
+  Barlow_Condensed,
+  Instrument_Serif,
+  Plus_Jakarta_Sans,
+  JetBrains_Mono,
+} from 'next/font/google';
 import './globals.css';
 import { AppProviders } from '@/components/providers/AppProviders';
 import { ScrollProgressBar } from '@/components/motion/MotionPrimitives';
-import { AnnouncementBar } from '@/components/layout/AnnouncementBar';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { FloatingActions } from '@/components/layout/FloatingActions';
 import { QuickTrialModal } from '@/components/forms/QuickTrialModal';
 import { CANONICAL_DOMAIN } from '@/lib/seo';
 
-const manrope = Manrope({
+const barlowCondensed = Barlow_Condensed({
   subsets: ['latin'],
-  weight: ['500', '600', '700', '800'],
-  variable: '--font-manrope',
+  weight: ['600', '700', '800'],
+  variable: '--font-barlow-condensed',
+  display: 'swap',
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ['latin'],
+  weight: ['400'],
+  style: ['normal', 'italic'],
+  variable: '--font-instrument-serif',
   display: 'swap',
 });
 
@@ -26,7 +38,7 @@ const jakarta = Plus_Jakarta_Sans({
 
 const jetbrains = JetBrains_Mono({
   subsets: ['latin'],
-  weight: ['500', '600', '700'],
+  weight: ['400', '500', '600'],
   variable: '--font-jetbrains',
   display: 'swap',
 });
@@ -43,7 +55,7 @@ export const metadata: Metadata = {
     canonical: CANONICAL_DOMAIN,
   },
   openGraph: {
-    title: "Vicky's Gym & Fitness Centre — Dahisar's Most Trusted Gym",
+    title: "Vicky's Gym & Fitness Centre — Northern Mumbai's Real Iron Gym",
     description:
       'AC floors, certified trainers, functional turf lane, steam room & honest plans from ₹3,000/month across northern Mumbai.',
     url: CANONICAL_DOMAIN,
@@ -61,7 +73,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: "Vicky's Gym & Fitness Centre — Dahisar's Most Trusted Gym",
+    title: "Vicky's Gym & Fitness Centre — Northern Mumbai's Real Iron Gym",
     description:
       'AC floors, certified trainers, functional turf lane, steam recovery & plans from ₹3,000/month. Book your free trial today.',
     images: [`${CANONICAL_DOMAIN}/images/hero-gym-floor.jpg`],
@@ -73,8 +85,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en-IN"
       data-theme="dark"
-      data-accent="volt"
-      className={`${manrope.variable} ${jakarta.variable} ${jetbrains.variable}`}
+      data-accent="ember"
+      className={`${barlowCondensed.variable} ${instrumentSerif.variable} ${jakarta.variable} ${jetbrains.variable}`}
       suppressHydrationWarning
     >
       <body suppressHydrationWarning className="min-h-screen flex flex-col">
@@ -83,7 +95,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             Skip to main content
           </a>
           <ScrollProgressBar />
-          <AnnouncementBar />
           <Header />
           <main id="main-content" className="flex-1">
             {children}
