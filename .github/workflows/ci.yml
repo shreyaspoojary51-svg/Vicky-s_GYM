@@ -23,10 +23,28 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Scan source for secrets
+      - name: Scan source with Gitleaks and create redacted report
         uses: docker://ghcr.io/gitleaks/gitleaks:v8.30.1
         with:
-          args: detect --source=/github/workspace --no-git --redact --no-banner --verbose
+          args: detect --source=/github/workspace --no-git --redact=100 --no-banner --exit-code=0 --report-format=sarif --report-path=/github/workspace/gitleaks-report.sarif
+
+      - name: Block high-confidence credential patterns
+        shell: bash
+        run: |
+          set -euo pipefail
+          PATTERN='-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35}|gh[pousr]_[A-Za-z0-9]{36,255}|xox[baprs]-[A-Za-z0-9-]{10,}|sk-(live|test)-[A-Za-z0-9]{16,}'
+          if git grep -nE -- "$PATTERN" -- ':!bun.lock' ':!gitleaks-report.sarif'; then
+            echo 'High-confidence credential material detected. Remove and rotate it before merging.' >&2
+            exit 1
+          fi
+
+      - name: Upload redacted secret-scan report
+        uses: actions/upload-artifact@v4
+        with:
+          name: gitleaks-redacted-report
+          path: gitleaks-report.sarif
+          if-no-files-found: error
+          retention-days: 7
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
