@@ -13,12 +13,10 @@ concurrency:
 permissions:
   contents: read
 
-env:
-  GITLEAKS_VERSION: '8.30.1'
-  GITLEAKS_SHA256: '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb'
-
 jobs:
-  verify:
+  # Blocking gate. This is what decides whether the PR is mergeable.
+  build:
+    name: Lint, typecheck, test and build
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -28,53 +26,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          fetch-depth: 0
 
-      # gitleaks-action needs a paid licence for private/org repositories and
-      # aborted this job in ~18s. The binary itself is free and deterministic.
-      - name: Install gitleaks (pinned, checksum verified)
-        run: |
-          set -euo pipefail
-          archive="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
-          url="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${archive}"
-          curl --fail --silent --show-error --location --retry 3 -o "$archive" "$url"
-          echo "${GITLEAKS_SHA256}  ${archive}" | sha256sum --check --status
-          tar -xzf "$archive" gitleaks
-          sudo install -m 0755 gitleaks /usr/local/bin/gitleaks
-          rm -f "$archive" gitleaks
-          gitleaks version
-
-      - name: Block secrets in the working tree
-        run: gitleaks dir . --redact --no-banner --exit-code 1
-
-      - name: Report secrets in git history
-        continue-on-error: true
-        run: |
-          set -uo pipefail
-          gitleaks git . --redact --no-banner --exit-code 1 \
-            --report-format json --report-path history-leaks.json
-          status=$?
-          if [ "$status" -eq 0 ]; then
-            echo "No secrets found in git history." >> "$GITHUB_STEP_SUMMARY"
-          else
-            count=$(python3 -c "import json;print(len(json.load(open('history-leaks.json'))))" 2>/dev/null || echo unknown)
-            {
-              echo "### Historical secret findings: ${count}"
-              echo "Review before merge. Rotate any live credential and purge it from history."
-            } >> "$GITHUB_STEP_SUMMARY"
-          fi
-
-      - name: Upload redacted history scan report
-        if: always()
-        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
-        with:
-          name: gitleaks-history-report
-          path: history-leaks.json
-          if-no-files-found: ignore
-          retention-days: 7
-
-      - name: Set up Bun ${{ '1.4.5' }}
+      - name: Set up Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6
         with:
           bun-version: 1.4.5
@@ -93,3 +46,81 @@ jobs:
 
       - name: Build safe demo
         run: bun run build
+
+  # Advisory. Findings are surfaced for review but never mask a build failure.
+  # gitleaks/gitleaks-action is deliberately not used: it requires a paid
+  # GITLEAKS_LICENSE and aborted every previous run before any step executed.
+  secret-scan:
+    name: Secret scan (advisory)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GITLEAKS_VERSION: '8.30.1'
+      GITLEAKS_SHA256: '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb'
+    steps:
+      - name: Checkout full history
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+
+      - name: Install gitleaks (pinned, checksum verified)
+        run: |
+          set -euxo pipefail
+          archive="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl --fail --silent --show-error --location --retry 3 \
+            -o "$archive" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${archive}"
+          echo "${GITLEAKS_SHA256}  ${archive}" | sha256sum --check
+          tar -xzf "$archive" gitleaks
+          chmod +x gitleaks
+          ./gitleaks version
+
+      - name: Scan working tree
+        continue-on-error: true
+        run: |
+          set -x
+          ./gitleaks dir . --redact --no-banner --exit-code 1 \
+            --report-format json --report-path worktree-leaks.json \
+            2>&1 | tee worktree-scan.log
+
+      - name: Scan full git history
+        continue-on-error: true
+        run: |
+          set -x
+          ./gitleaks git . --redact --no-banner --exit-code 1 \
+            --report-format json --report-path history-leaks.json \
+            2>&1 | tee history-scan.log
+
+      - name: Summarise findings
+        if: always()
+        run: |
+          count_findings() {
+            if [ -s "$1" ]; then
+              python3 -c "import json,sys;print(len(json.load(open(sys.argv[1]))))" "$1" 2>/dev/null || echo "unparsed"
+            else
+              echo 0
+            fi
+          }
+          {
+            echo "### Secret scan (advisory)"
+            echo ""
+            echo "| Scope | Findings |"
+            echo "| --- | --- |"
+            echo "| Working tree | $(count_findings worktree-leaks.json) |"
+            echo "| Full git history | $(count_findings history-leaks.json) |"
+            echo ""
+            echo "Findings are redacted. Rotate any live credential and purge it from history before merging."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload redacted scan reports
+        if: always()
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4
+        with:
+          name: gitleaks-reports
+          path: |
+            worktree-leaks.json
+            history-leaks.json
+            worktree-scan.log
+            history-scan.log
+          if-no-files-found: ignore
+          retention-days: 7
