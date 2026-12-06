@@ -5,300 +5,68 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { CheckCircle2, Loader2, MessageCircle, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import {
-  BRANCH_OPTIONS,
-  quickTrialSchema,
-  type QuickTrialInput,
-} from '@/lib/validations';
+import { BRANCH_OPTIONS, quickTrialSchema, type QuickTrialInput } from '@/lib/validations';
 import { useAppContext } from '@/components/providers/AppProviders';
 import { trackEvent } from '@/lib/analytics';
 
-interface ModalResult {
-  fullName: string;
-  branch: string;
-  whatsappUrl: string;
-  duplicate?: boolean;
-  message?: string;
-}
+interface ModalResult { fullName: string; branch: string; whatsappUrl: string; message?: string }
 
 export function QuickTrialModal() {
   const { isTrialModalOpen, closeTrialModal, preselectedBranch } = useAppContext();
   const [serverError, setServerError] = useState<string | null>(null);
+  const [fallbackUrl, setFallbackUrl] = useState<string | null>(null);
   const [result, setResult] = useState<ModalResult | null>(null);
-
-  const {
-    register,
-    handleSubmit,
-    reset,
-    setValue,
-    formState: { errors, isSubmitting },
-  } = useForm<QuickTrialInput>({
+  const { register, handleSubmit, reset, setValue, formState: { errors, isSubmitting } } = useForm<QuickTrialInput>({
     resolver: zodResolver(quickTrialSchema),
-    defaultValues: {
-      fullName: '',
-      phone: '',
-      branch: preselectedBranch,
-      consent: true,
-      website: '',
-    },
+    defaultValues: { fullName: '', phone: '', branch: preselectedBranch, consent: false, website: '' },
   });
 
-  useEffect(() => {
-    setValue('branch', preselectedBranch);
-  }, [preselectedBranch, setValue]);
-
+  useEffect(() => { setValue('branch', preselectedBranch); }, [preselectedBranch, setValue]);
   useEffect(() => {
     if (!isTrialModalOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') closeTrialModal();
-    };
-    document.addEventListener('keydown', onKeyDown);
-    return () => document.removeEventListener('keydown', onKeyDown);
+    const onKeyDown = (event: KeyboardEvent) => { if (event.key === 'Escape') closeTrialModal(); };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
   }, [isTrialModalOpen, closeTrialModal]);
 
-  const handleClose = () => {
-    setResult(null);
-    setServerError(null);
-    reset({
-      fullName: '',
-      phone: '',
-      branch: preselectedBranch,
-      consent: true,
-      website: '',
-    });
-    closeTrialModal();
-  };
-
+  const dismiss = () => { closeTrialModal(); setTimeout(() => { setResult(null); setServerError(null); setFallbackUrl(null); reset(); }, 250); };
   const onSubmit = async (data: QuickTrialInput) => {
-    setServerError(null);
-    trackEvent('book_trial_submit', { source: 'quick_modal', branch: data.branch });
-
+    setServerError(null); setFallbackUrl(null);
     try {
-      const res = await fetch('/api/lead', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          ...data,
-          preferredTime: 'Evening Peak (5:00 PM – 11:00 PM)',
-          goal: 'General Fitness',
-          formType: 'modal',
-        }),
+      const response = await fetch('/api/lead', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...data, email: '', preferredTime: 'Morning (6:00 AM – 11:00 AM)', goal: 'General Fitness', heardFrom: 'Other', formType: 'quick-trial' }),
       });
-      const json = await res.json();
-      if (!res.ok || !json.ok) {
-        setServerError(json.error || 'Could not book your trial right now. Please try again.');
-        trackEvent('form_error', { source: 'quick_modal' });
-        return;
-      }
-      trackEvent('generate_lead', { source: 'quick_modal', branch: data.branch });
-      setResult({
-        fullName: data.fullName,
-        branch: data.branch,
-        whatsappUrl: json.whatsappUrl,
-        duplicate: json.duplicate,
-        message: json.message,
-      });
-    } catch {
-      setServerError('Network error. Please call +91 98334 87070 or try again.');
-    }
+      const json = await response.json();
+      if (!response.ok || !json.success) { setFallbackUrl(json.whatsappUrl ?? null); throw new Error(json.message || 'We could not deliver your request.'); }
+      setResult({ ...json, fullName: data.fullName, branch: data.branch });
+      trackEvent('generate_lead', { branch: data.branch, form: 'quick-trial' });
+    } catch (error) { setServerError(error instanceof Error ? error.message : 'We could not deliver your request.'); }
   };
 
+  const inputClass = 'mt-2 min-h-12 w-full border border-white/15 bg-white/[0.03] px-4 text-sm text-[var(--text-primary)] outline-none focus:border-[var(--accent)]';
   return (
     <AnimatePresence>
       {isTrialModalOpen && (
-        <div
-          className="fixed inset-0 z-[80] flex items-center justify-center p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="quick-trial-title"
-        >
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={handleClose}
-            className="fixed inset-0 bg-black/75 backdrop-blur-sm"
-          />
-
-          <motion.div
-            initial={{ opacity: 0, scale: 0.98, y: 12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.98, y: 12 }}
-            transition={{ duration: 0.2 }}
-            className="relative z-10 w-full max-w-md border border-[var(--surface-700)] bg-[var(--surface-900)] p-6 sm:p-7 shadow-2xl"
-          >
-            <div className="flex items-start justify-between gap-4 pb-5 mb-6 border-b border-[var(--surface-700)]">
-              <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--accent)]">
-                  30-SECOND PASS · ZERO OBLIGATION
-                </p>
-                <h2
-                  id="quick-trial-title"
-                  className="mt-1.5 font-display text-3xl font-extrabold uppercase tracking-[-0.01em] text-[var(--text-primary)] leading-none"
-                >
-                  Book Your <span className="font-editorial italic font-normal normal-case">Free Trial</span>
-                </h2>
-              </div>
-              <button
-                type="button"
-                onClick={handleClose}
-                aria-label="Close modal"
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-[var(--surface-700)] text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--text-primary)] transition-colors"
-              >
-                <X className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </div>
-
+        <motion.div className="fixed inset-0 z-[100] flex items-end justify-center bg-black/75 p-0 backdrop-blur-sm sm:items-center sm:p-6" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) dismiss(); }}>
+          <motion.section role="dialog" aria-modal="true" aria-labelledby="quick-trial-title" className="relative max-h-[92vh] w-full max-w-xl overflow-y-auto border border-white/15 bg-[#11110f] p-6 shadow-2xl sm:p-8" initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 30, opacity: 0 }}>
+            <button type="button" onClick={dismiss} aria-label="Close trial request" className="absolute right-4 top-4 grid h-10 w-10 place-items-center border border-white/15 text-[var(--text-secondary)]"><X className="h-4 w-4" /></button>
             {result ? (
-              <div className="space-y-5 py-2">
-                <div className="flex items-center gap-2.5 text-[var(--success)]">
-                  <CheckCircle2 className="h-5 w-5 shrink-0" aria-hidden="true" />
-                  <span className="font-display text-2xl font-bold uppercase tracking-[0.02em] text-[var(--text-primary)]">
-                    {result.duplicate
-                      ? 'Trial Already Reserved'
-                      : `You’re On The List, ${result.fullName}`}
-                  </span>
-                </div>
-                <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
-                  {result.message ||
-                    `Our ${result.branch} reception desk will reach out within 2 hours during open hours (6:00 AM – 11:00 PM).`}
-                </p>
-                <a
-                  href={result.whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex h-12 w-full items-center justify-center gap-2 bg-[#25D366] font-mono text-xs font-bold uppercase tracking-[0.12em] text-[#052410] hover:opacity-95 transition-opacity"
-                >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  <span>Confirm Faster on WhatsApp</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={handleClose}
-                  className="w-full py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                >
-                  Close window
-                </button>
-              </div>
+              <div role="status" className="pr-8"><CheckCircle2 className="h-10 w-10 text-[var(--accent)]" /><h2 id="quick-trial-title" className="mt-5 font-display text-4xl font-extrabold uppercase text-[var(--text-primary)]">Request delivered</h2><p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)]">{result.message} This does not reserve a slot.</p><a href={result.whatsappUrl} target="_blank" rel="noreferrer" className="mt-6 inline-flex h-11 items-center gap-2 bg-[var(--accent)] px-5 font-mono text-xs font-bold uppercase tracking-wider text-black"><MessageCircle className="h-4 w-4" /> Follow up on WhatsApp</a></div>
             ) : (
-              <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
-                {/* Honeypot */}
-                <div className="hidden" aria-hidden="true">
-                  <label htmlFor="quick-website">Website</label>
-                  <input id="quick-website" tabIndex={-1} autoComplete="off" {...register('website')} />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="quick-name"
-                    className="block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--text-secondary)] mb-1.5"
-                  >
-                    Full Name
-                  </label>
-                  <input
-                    id="quick-name"
-                    type="text"
-                    autoComplete="name"
-                    placeholder="e.g., Rohit Sharma"
-                    aria-invalid={Boolean(errors.fullName)}
-                    className="h-11 w-full border border-[var(--surface-700)] bg-[var(--surface-950)] px-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/50 focus:border-[var(--accent)] focus:outline-none"
-                    {...register('fullName')}
-                  />
-                  {errors.fullName && (
-                    <p role="alert" className="mt-1 text-xs text-[var(--error)]">
-                      {errors.fullName.message}
-                    </p>
-                  )}
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="quick-phone"
-                    className="block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--text-secondary)] mb-1.5"
-                  >
-                    10-Digit Mobile (WhatsApp)
-                  </label>
-                  <input
-                    id="quick-phone"
-                    type="tel"
-                    inputMode="tel"
-                    autoComplete="tel"
-                    placeholder="98334 87070"
-                    aria-invalid={Boolean(errors.phone)}
-                    className="h-11 w-full border border-[var(--surface-700)] bg-[var(--surface-950)] px-3.5 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/50 focus:border-[var(--accent)] focus:outline-none font-mono tabular-nums"
-                    {...register('phone')}
-                  />
-                  {errors.phone && (
-                    <p role="alert" className="mt-1 text-xs text-[var(--error)]">
-                      {errors.phone.message}
-                    </p>
-                  )}
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="quick-branch"
-                    className="block font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--text-secondary)] mb-1.5"
-                  >
-                    Preferred Branch
-                  </label>
-                  <select
-                    id="quick-branch"
-                    className="h-11 w-full border border-[var(--surface-700)] bg-[var(--surface-950)] px-3.5 text-sm text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
-                    {...register('branch')}
-                  >
-                    {BRANCH_OPTIONS.map((branch) => (
-                      <option key={branch} value={branch}>
-                        {branch}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <label className="flex items-start gap-2.5 text-xs text-[var(--text-secondary)] cursor-pointer pt-1">
-                  <input
-                    type="checkbox"
-                    className="mt-0.5 h-4 w-4 accent-[var(--accent)]"
-                    {...register('consent')}
-                  />
-                  <span>
-                    I agree to be contacted by Vicky&apos;s Gym via phone/WhatsApp regarding my free
-                    trial.
-                  </span>
-                </label>
-                {errors.consent && (
-                  <p role="alert" className="text-xs text-[var(--error)]">
-                    {errors.consent.message}
-                  </p>
-                )}
-
-                {serverError && (
-                  <p
-                    role="alert"
-                    className="border border-[var(--error)]/40 bg-[var(--error)]/10 px-3 py-2 text-xs text-[var(--error)]"
-                  >
-                    {serverError}
-                  </p>
-                )}
-
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="flex h-12 w-full items-center justify-center gap-2 bg-[var(--accent)] font-mono text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] disabled:opacity-60 transition-colors"
-                >
-                  {isSubmitting ? (
-                    <>
-                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                      <span>Confirming Slot...</span>
-                    </>
-                  ) : (
-                    <span>Reserve Free Trial</span>
-                  )}
-                </button>
-              </form>
+              <><p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--accent)]">Quick request</p><h2 id="quick-trial-title" className="mt-3 pr-10 font-display text-4xl font-extrabold uppercase text-[var(--text-primary)]">Request a trial visit</h2><p className="mt-3 text-sm text-[var(--text-secondary)]">Send your preferred branch. The team will confirm availability manually.</p>
+              <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-7 space-y-5">
+                <div><label htmlFor="quick-name" className="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">Full name</label><input id="quick-name" autoComplete="name" className={inputClass} {...register('fullName')} />{errors.fullName && <p className="mt-1 text-xs text-red-400">{errors.fullName.message}</p>}</div>
+                <div><label htmlFor="quick-phone" className="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">Mobile number</label><input id="quick-phone" type="tel" inputMode="tel" autoComplete="tel" className={inputClass} {...register('phone')} />{errors.phone && <p className="mt-1 text-xs text-red-400">{errors.phone.message}</p>}</div>
+                <div><label htmlFor="quick-branch" className="text-xs font-semibold uppercase tracking-wider text-[var(--text-secondary)]">Preferred branch</label><select id="quick-branch" className={inputClass} {...register('branch')}>{BRANCH_OPTIONS.map((branch) => <option key={branch} value={branch} className="bg-black">{branch}</option>)}</select></div>
+                <div className="absolute left-[-9999px]" aria-hidden="true"><label htmlFor="quick-website">Website</label><input id="quick-website" tabIndex={-1} autoComplete="off" {...register('website')} /></div>
+                <label className="flex cursor-pointer items-start gap-3 text-xs leading-relaxed text-[var(--text-secondary)]"><input type="checkbox" className="mt-0.5 h-4 w-4 accent-[var(--accent)]" {...register('consent')} /><span>I agree that Vicky&apos;s Gym may use these details to respond to this request.</span></label>{errors.consent && <p className="text-xs text-red-400">{errors.consent.message}</p>}
+                {serverError && <div role="alert" className="border border-red-400/30 bg-red-400/10 p-3 text-sm text-red-200">{serverError}{fallbackUrl && <a href={fallbackUrl} target="_blank" rel="noreferrer" className="ml-2 underline">Use WhatsApp instead</a>}</div>}
+                <button type="submit" disabled={isSubmitting} className="inline-flex h-12 w-full items-center justify-center gap-2 bg-[var(--accent)] px-5 font-mono text-xs font-bold uppercase tracking-wider text-black disabled:opacity-60">{isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}{isSubmitting ? 'Delivering…' : 'Send request'}</button>
+              </form></>
             )}
-          </motion.div>
-        </div>
+          </motion.section>
+        </motion.div>
       )}
     </AnimatePresence>
   );
