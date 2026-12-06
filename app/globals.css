@@ -3,29 +3,21 @@
 
 :root,
 [data-theme="dark"] {
-  /* Obsidian Iron Surfaces */
   --surface-950: #0B0B0A;
   --surface-900: #131311;
   --surface-800: #1C1C19;
   --surface-700: #2C2B27;
-
-  /* Warm Chalk-Bone Editorial Paper Surfaces (ERA / Pasqua contrast chapters) */
   --paper-100: #F2EFE9;
   --paper-200: #E6E1D7;
   --paper-ink: #10100E;
   --paper-muted: #5A574F;
   --paper-rule: #CFC9BC;
-
-  /* Primary Text on Dark */
   --text-primary: #F4F1EA;
   --text-secondary: #A6A298;
-
-  /* Default Bespoke Gym Accent: Forge Ember (Zero AI-Neon Slop) */
   --accent: #E84C1E;
   --accent-fg: #F8F6F2;
   --accent-hover: #FF5D2E;
   --accent-glow: rgba(232, 76, 30, 0.22);
-
   --success: #22C55E;
   --warning: #D97706;
   --error: #EF4444;
@@ -64,22 +56,34 @@ html {
   color: var(--text-primary);
   scroll-behavior: smooth;
   overflow-x: clip;
+  scrollbar-gutter: stable;
 }
 
 body {
+  min-width: 320px;
   background-color: var(--surface-950);
   color: var(--text-primary);
   font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
   font-size: 16px;
   line-height: 1.6;
   overflow-x: clip;
+  text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-fg);
 }
 
 h1, h2, h3, h4, .font-display {
   font-family: var(--font-barlow-condensed), system-ui, -apple-system, sans-serif;
   text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 .font-editorial {
@@ -90,38 +94,36 @@ h1, h2, h3, h4, .font-display {
   font-variant-numeric: tabular-nums;
 }
 
-/* Tactile analog film grain overlay (Pasqua / architectural print feel) */
+#main-content:focus {
+  outline: none;
+}
+
 .film-grain {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
 }
 
-/* Smooth architectural marquee */
 @keyframes gym-marquee {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
 }
 
 .animate-gym-marquee {
   display: flex;
   width: max-content;
   animation: gym-marquee 38s linear infinite;
+  will-change: transform;
 }
 
-.animate-gym-marquee:hover {
+.animate-gym-marquee:hover,
+.animate-gym-marquee:focus-within {
   animation-play-state: paused;
 }
 
-/* WCAG 2.2 AA focus visibility */
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
-/* Skip link */
 .skip-link {
   position: absolute;
   top: -120px;
@@ -138,11 +140,8 @@ h1, h2, h3, h4, .font-display {
   top: 16px;
 }
 
-/* Respect prefers-reduced-motion globally */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -150,5 +149,17 @@ h1, h2, h3, h4, .font-display {
   }
   .animate-gym-marquee {
     animation: none !important;
+    transform: none !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --text-secondary: #D5D1C8;
+    --paper-muted: #3E3C37;
+    --paper-rule: #8D887F;
+  }
+  :focus-visible {
+    outline-width: 3px;
   }
 }

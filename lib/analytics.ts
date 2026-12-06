@@ -10,7 +10,9 @@ export type AnalyticsEventName =
   | 'book_trial_submit'
   | 'generate_lead'
   | 'form_error'
-  | 'gallery_open';
+  | 'gallery_open'
+  | 'goal_plan_select'
+  | 'goal_plan_cta';
 
 declare global {
   interface Window {
@@ -19,9 +21,10 @@ declare global {
   }
 }
 
+const CONSENT_KEY = 'vickys-gym-analytics-consent-v1';
+
 /**
- * Safe GA4 / GTM analytics event dispatcher.
- * Stubbed as a zero-network no-op in demo mode while pushing to dataLayer if present.
+ * Consent-aware GA4 / GTM dispatcher. Optional analytics are disabled until a visitor opts in.
  */
 export function trackEvent(
   event: AnalyticsEventName,
@@ -29,15 +32,12 @@ export function trackEvent(
 ): void {
   if (typeof window === 'undefined') return;
   try {
-    if (typeof window.gtag !== 'function') {
-      window.dataLayer = window.dataLayer || [];
-      window.gtag = function gtagFallback(...args: unknown[]) {
-        window.dataLayer?.push({ event: 'gtag_stub', args });
-      };
-    }
-    window.gtag('event', event, params);
+    if (window.localStorage.getItem(CONSENT_KEY) !== 'accepted') return;
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event, ...params });
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', event, params);
+    }
   } catch {
     // Analytics must never interrupt user interactions.
   }

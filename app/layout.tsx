@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import {
   Barlow_Condensed,
   Instrument_Serif,
@@ -7,6 +7,8 @@ import {
 } from 'next/font/google';
 import './globals.css';
 import { AppProviders } from '@/components/providers/AppProviders';
+import { AnalyticsConsent } from '@/components/providers/AnalyticsConsent';
+import { RouteAnnouncer } from '@/components/providers/RouteAnnouncer';
 import { ScrollProgressBar } from '@/components/motion/MotionPrimitives';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
@@ -50,58 +52,83 @@ export const metadata: Metadata = {
     template: "%s | Vicky's Gym Mumbai",
   },
   description:
-    'Multi-location gym in Dahisar East, Dahisar West & Malad East since 2019. Air-conditioned floors, certified trainers, functional turf lane, steam recovery, and plans from ₹3,000/month. Book your free trial today.',
-  alternates: {
-    canonical: CANONICAL_DOMAIN,
+    'Air-conditioned gym floors, certified trainers, functional turf, steam recovery, honest pricing and free coached trials across Dahisar and Malad.',
+  applicationName: "Vicky's Gym & Fitness Centre",
+  authors: [{ name: "Vicky's Gym & Fitness Centre" }],
+  creator: "Vicky's Gym & Fitness Centre",
+  publisher: "Vicky's Gym & Fitness Centre",
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
   },
-  openGraph: {
-    title: "Vicky's Gym & Fitness Centre — Northern Mumbai's Real Iron Gym",
-    description:
-      'AC floors, certified trainers, functional turf lane, steam room & honest plans from ₹3,000/month across northern Mumbai.',
-    url: CANONICAL_DOMAIN,
-    siteName: "Vicky's Gym & Fitness Centre",
-    locale: 'en_IN',
-    type: 'website',
-    images: [
-      {
-        url: `${CANONICAL_DOMAIN}/images/hero-gym-floor.jpg`,
-        width: 1200,
-        height: 675,
-        alt: "Vicky's Gym & Fitness Centre main training floor in Dahisar East",
-      },
+  category: 'fitness',
+  keywords: [
+    "Vicky's Gym",
+    'gym Dahisar East',
+    'gym Dahisar West',
+    'gym Malad East',
+    'gym with steam room Mumbai',
+    'functional turf gym Dahisar',
+    'personal trainer Dahisar',
+    'gym free trial Mumbai',
+  ],
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+  },
+  icons: {
+    icon: [
+      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/favicon.ico', sizes: 'any' },
     ],
+    apple: '/apple-icon.png',
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: "Vicky's Gym & Fitness Centre — Northern Mumbai's Real Iron Gym",
-    description:
-      'AC floors, certified trainers, functional turf lane, steam recovery & plans from ₹3,000/month. Book your free trial today.',
-    images: [`${CANONICAL_DOMAIN}/images/hero-gym-floor.jpg`],
+  manifest: '/manifest.webmanifest',
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
   },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  themeColor: '#0B0B0A',
+  colorScheme: 'dark',
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
       lang="en-IN"
       data-theme="dark"
       data-accent="ember"
-      className={`${barlowCondensed.variable} ${instrumentSerif.variable} ${jakarta.variable} ${jetbrains.variable}`}
       suppressHydrationWarning
+      className={`${barlowCondensed.variable} ${instrumentSerif.variable} ${jakarta.variable} ${jetbrains.variable}`}
     >
-      <body suppressHydrationWarning className="min-h-screen flex flex-col">
+      <body>
         <AppProviders>
           <a href="#main-content" className="skip-link">
             Skip to main content
           </a>
           <ScrollProgressBar />
+          <RouteAnnouncer />
           <Header />
-          <main id="main-content" className="flex-1">
+          <main id="main-content" tabIndex={-1}>
             {children}
           </main>
           <Footer />
           <FloatingActions />
           <QuickTrialModal />
+          <AnalyticsConsent />
         </AppProviders>
       </body>
     </html>
