@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import {
+  isPublicLaunchEnabled,
   PUBLIC_LAUNCH_ENABLED,
   PUBLIC_SITE_ENABLED,
   PUBLIC_SITE_REQUESTED,
@@ -74,7 +75,16 @@ test('all lead forms require an unchecked affirmative consent action', async () 
   }
 });
 
-test('safe-demo defaults require both public launch switches', () => {
+test('public launch requires both approval flags', () => {
+  assert.equal(isPublicLaunchEnabled(undefined, undefined), false);
+  assert.equal(isPublicLaunchEnabled('false', 'false'), false);
+  assert.equal(isPublicLaunchEnabled('true', 'false'), false);
+  assert.equal(isPublicLaunchEnabled('false', 'true'), false);
+  assert.equal(isPublicLaunchEnabled('1', '1'), true);
+  assert.equal(isPublicLaunchEnabled('true', 'true'), true);
+});
+
+test('safe-demo defaults keep the atomic public launch gate disabled', () => {
   assert.equal(PUBLIC_SITE_REQUESTED, false);
   assert.equal(VERIFIED_PUBLIC_CONTENT, false);
   assert.equal(PUBLIC_LAUNCH_ENABLED, false);
@@ -108,7 +118,7 @@ test('robots, sitemap, headers and JSON-LD use the atomic public launch gate', a
   assert.match(structuredDataSource, /if \(!PUBLIC_LAUNCH_ENABLED\) return null/);
 });
 
-test('demo builds must not emit organization or location proof through structured data', async () => {
+test('demo builds cannot emit organization or location proof through structured data', async () => {
   const home = await readFile('app/page.tsx', 'utf8');
   assert.match(home, /VERIFIED_PUBLIC_CONTENT\s*\?/);
 

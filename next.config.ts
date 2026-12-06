@@ -1,7 +1,9 @@
 import type { NextConfig } from 'next';
 
 const isProduction = process.env.NODE_ENV === 'production';
-const publicSiteEnabled = process.env.NEXT_PUBLIC_PUBLIC_SITE_ENABLED === 'true';
+const publicLaunchEnabled =
+  process.env.NEXT_PUBLIC_PUBLIC_SITE_ENABLED === 'true' &&
+  process.env.NEXT_PUBLIC_VERIFIED_PUBLIC_CONTENT === 'true';
 
 const contentSecurityPolicy = [
   "default-src 'self'",
@@ -30,41 +32,39 @@ const securityHeaders = [
     key: 'Permissions-Policy',
     value: 'camera=(), microphone=(), geolocation=(self), payment=(), usb=()',
   },
-  ...(!publicSiteEnabled
+  ...(!publicLaunchEnabled
     ? [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive, nosnippet' }]
     : []),
-  ...(isProduction && publicSiteEnabled
+  ...(isProduction && publicLaunchEnabled
     ? [{ key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' }]
     : []),
 ];
 
 const nextConfig: NextConfig = {
-  reactStrictMode: true,
-  typescript: { ignoreBuildErrors: false },
   images: {
     formats: ['image/avif', 'image/webp'],
-    remotePatterns: [
-      { protocol: 'https', hostname: 'picsum.photos', port: '', pathname: '/**' },
-    ],
   },
+  poweredByHeader: false,
   async headers() {
     return [
-      { source: '/(.*)', headers: securityHeaders },
       {
-        source: '/api/(.*)',
-        headers: [...securityHeaders, { key: 'Cache-Control', value: 'no-store, max-age=0' }],
+        source: '/:path*',
+        headers: securityHeaders,
       },
       {
-        source: '/_next/static/(.*)',
-        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+        source: '/api/:path*',
+        headers: [{ key: 'Cache-Control', value: 'no-store, max-age=0' }],
+      },
+      {
+        source: '/_next/static/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=31536000, immutable',
+          },
+        ],
       },
     ];
-  },
-  output: 'standalone',
-  transpilePackages: ['motion'],
-  webpack: (config, { dev }) => {
-    if (dev && process.env.DISABLE_HMR === 'true') config.watchOptions = { ignored: /.*/ };
-    return config;
   },
 };
 
