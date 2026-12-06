@@ -165,7 +165,7 @@ export function ValueGrid() {
           </div>
         </div>
 
-        <p className="sr-only">{SITE_CONFIG.shortName} website demonstration decision framework.</p>
+        <p className="sr-only">{SITE_CONFIG.brandName} website demonstration decision framework.</p>
       </div>
     </section>
   );

@@ -120,7 +120,7 @@ export function ContactForm() {
         {isSubmitting ? 'Delivering request…' : 'Request a callback'}
       </button>
       <p className="text-center text-[11px] text-[var(--text-muted)]">
-        Prefer direct contact? Call {SITE_CONFIG.phoneDisplay} or use WhatsApp. A web submission does not reserve a slot.
+        Prefer direct contact? Call {SITE_CONFIG.primaryPhoneDisplay} or use WhatsApp. A web submission does not reserve a slot.
       </p>
     </form>
   );

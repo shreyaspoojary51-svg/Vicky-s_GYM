@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ArrowUpRight, CheckCircle2, Loader2, MessageCircle, Phone, RotateCcw } from 'lucide-react';
-import { BRANCH_OPTIONS, GOAL_OPTIONS, SOURCE_OPTIONS, TIME_OPTIONS, freeTrialSchema, type FreeTrialInput } from '@/lib/validations';
+import { BRANCH_OPTIONS, GOAL_OPTIONS, SOURCE_OPTIONS, TIME_OPTIONS, freeTrialSchema, type FreeTrialInput, type FreeTrialPayload } from '@/lib/validations';
 import { SITE_CONFIG } from '@/lib/config/site';
 import { trackEvent } from '@/lib/analytics';
 
@@ -30,16 +30,16 @@ export function FreeTrialForm({ defaultBranch = 'Kokanipada (Dahisar East)' }: F
     handleSubmit,
     reset,
     formState: { errors, isSubmitting },
-  } = useForm<FreeTrialInput>({
+  } = useForm<FreeTrialInput, unknown, FreeTrialPayload>({
     resolver: zodResolver(freeTrialSchema),
     defaultValues: {
       fullName: '', phone: '', email: '', branch: defaultBranch,
       preferredTime: 'Morning (6:00 AM – 11:00 AM)', goal: 'General Fitness',
-      heardFrom: 'Google', consent: false, website: '', formType: 'trial',
+      heardFrom: 'Google', consent: false, website: '', formType: 'full',
     },
   });
 
-  const onSubmit = async (data: FreeTrialInput) => {
+  const onSubmit = async (data: FreeTrialPayload) => {
     setServerError(null);
     setFallbackUrl(null);
     trackEvent('book_trial_submit', { branch: data.branch, goal: data.goal });
@@ -104,7 +104,7 @@ export function FreeTrialForm({ defaultBranch = 'Kokanipada (Dahisar East)' }: F
       {errors.consent && <p className="text-xs text-red-400">{errors.consent.message}</p>}
       {serverError && <div role="alert" className="border border-red-400/30 bg-red-400/10 p-3 text-sm text-red-200">{serverError}{fallbackUrl && <a href={fallbackUrl} target="_blank" rel="noreferrer" className="ml-2 underline">Send via WhatsApp instead</a>}</div>}
       <button type="submit" disabled={isSubmitting} className="inline-flex h-13 w-full items-center justify-center gap-2 bg-[var(--accent)] px-6 font-mono text-xs font-bold uppercase tracking-[0.14em] text-black disabled:opacity-60">{isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowUpRight className="h-4 w-4" />}{isSubmitting ? 'Delivering request…' : 'Request a trial visit'}</button>
-      <div className="flex flex-col items-center justify-between gap-3 text-[11px] text-[var(--text-muted)] sm:flex-row"><span>No card details. No automatic membership. Confirmation is manual.</span><a href={`tel:${SITE_CONFIG.phoneHref}`} className="inline-flex items-center gap-1.5 text-[var(--text-secondary)]"><Phone className="h-3.5 w-3.5" /> Call instead</a></div>
+      <div className="flex flex-col items-center justify-between gap-3 text-[11px] text-[var(--text-muted)] sm:flex-row"><span>No card details. No automatic membership. Confirmation is manual.</span><a href={SITE_CONFIG.primaryPhoneHref} className="inline-flex items-center gap-1.5 text-[var(--text-secondary)]"><Phone className="h-3.5 w-3.5" /> Call instead</a></div>
     </form>
   );
 }

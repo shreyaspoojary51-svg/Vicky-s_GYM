@@ -21,7 +21,7 @@ export function FinalCtaBand({
         <p className="mt-6 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">{subhead}</p>
         <div className="mt-9 flex flex-col gap-3 sm:flex-row">
           <Link href="/free-trial" onClick={() => trackEvent('cta_click', { placement: 'final_band' })} className="inline-flex h-13 items-center justify-center gap-2 bg-[var(--accent)] px-7 font-mono text-xs font-bold uppercase tracking-[0.14em] text-black"><ArrowUpRight className="h-4 w-4" /> Request a visit</Link>
-          <a href={`tel:${SITE_CONFIG.phoneHref}`} onClick={() => trackEvent('call_click', { placement: 'final_band' })} className="inline-flex h-13 items-center justify-center gap-2 border border-white/20 px-7 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[var(--text-primary)]"><Phone className="h-4 w-4" /> Call {SITE_CONFIG.phoneDisplay}</a>
+          <a href={SITE_CONFIG.primaryPhoneHref} onClick={() => trackEvent('call_click', { placement: 'final_band' })} className="inline-flex h-13 items-center justify-center gap-2 border border-white/20 px-7 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[var(--text-primary)]"><Phone className="h-4 w-4" /> Call {SITE_CONFIG.primaryPhoneDisplay}</a>
         </div>
         <p className="mt-5 text-xs text-[var(--text-muted)]">A request is not a booking. Pricing, inclusions and branch facilities should be confirmed with the gym before payment.</p>
       </div>

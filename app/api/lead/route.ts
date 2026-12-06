@@ -32,10 +32,14 @@ function deliveryFailureMessage(reason?: string): string {
 
 export async function POST(request: NextRequest) {
   const ip = clientKey(request);
-  if (!rateLimiter(ip)) {
+  const rateLimit = rateLimiter.check(ip);
+  if (!rateLimit.allowed) {
     return NextResponse.json(
       { success: false, message: 'Too many requests. Please wait one minute and try again.' },
-      { status: 429 }
+      {
+        status: 429,
+        headers: { 'Retry-After': rateLimit.retryAfterSec.toString() },
+      }
     );
   }
 
@@ -62,8 +66,8 @@ export async function POST(request: NextRequest) {
   }
 
   const data = parsed.data;
-  const duplicateKey = `${data.phone}:${data.branch}:${data.formType ?? 'trial'}`;
-  if (duplicateGuard(duplicateKey)) {
+  const duplicateScope = `${data.branch}:${data.formType}`;
+  if (duplicateGuard.isDuplicate(data.phone, duplicateScope)) {
     return NextResponse.json(
       {
         success: false,
@@ -87,9 +91,9 @@ export async function POST(request: NextRequest) {
     branch: data.branch,
     preferredTime: data.preferredTime,
     goal: data.goal,
-    heardFrom: data.heardFrom,
-    formType: data.formType ?? 'trial',
-    message: data.message,
+    heardFrom: data.heardFrom || 'Other',
+    formType: data.formType,
+    ...(data.message ? { message: data.message } : {}),
     consent: data.consent,
   };
 
@@ -108,6 +112,8 @@ export async function POST(request: NextRequest) {
       { status: 503 }
     );
   }
+
+  duplicateGuard.record(data.phone, duplicateScope);
 
   return NextResponse.json(
     {
