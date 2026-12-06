@@ -5,9 +5,8 @@ import { ValueGrid } from '@/components/sections/ValueGrid';
 import { GoalPlanner } from '@/components/sections/GoalPlanner';
 import { EquipmentShowcase } from '@/components/sections/EquipmentShowcase';
 import { PricingPreview } from '@/components/sections/PricingPreview';
-import { TransformationShowcase } from '@/components/sections/TransformationShowcase';
+import { DecisionChecklist } from '@/components/sections/DecisionChecklist';
 import { BranchLocatorTeaser } from '@/components/sections/BranchLocatorTeaser';
-import { TestimonialCarousel } from '@/components/sections/TestimonialCarousel';
 import { FaqAccordion } from '@/components/sections/FaqAccordion';
 import { TrialExperience } from '@/components/sections/TrialExperience';
 import { FinalCtaBand } from '@/components/sections/FinalCtaBand';
@@ -18,7 +17,7 @@ import { buildFaqJsonLd, buildOrganizationJsonLd, buildPageMetadata } from '@/li
 export const metadata = buildPageMetadata({
   title: "Vicky's Gym & Fitness Centre — Dahisar East & Malad East, Mumbai",
   description:
-    'Dahisar’s most trusted gym since 2019. Air-conditioned floors, certified trainers, functional turf lane, steam recovery & honest plans from ₹3,000/month. Book your free trial.',
+    'Compare Vicky’s Gym branches, facilities and published membership plans from ₹3,000/month. Choose a goal, inspect the floor and request a free trial before joining.',
   path: '/',
 });
 
@@ -32,9 +31,8 @@ export default function HomePage() {
       <GoalPlanner />
       <EquipmentShowcase />
       <PricingPreview />
-      <TransformationShowcase compact />
+      <DecisionChecklist />
       <BranchLocatorTeaser />
-      <TestimonialCarousel />
       <FaqAccordion items={HOMEPAGE_FAQS} showSeeAllLink />
       <TrialExperience />
       <FinalCtaBand />
