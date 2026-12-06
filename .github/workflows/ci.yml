@@ -23,6 +23,9 @@ jobs:
       NEXT_PUBLIC_PUBLIC_SITE_ENABLED: 'false'
       NEXT_PUBLIC_VERIFIED_PUBLIC_CONTENT: 'false'
       NEXT_PUBLIC_SITE_URL: 'http://localhost:3000'
+      NEXT_TELEMETRY_DISABLED: '1'
+      NO_COLOR: '1'
+      FORCE_COLOR: '0'
     steps:
       - name: Checkout repository
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -33,19 +36,26 @@ jobs:
           bun-version: 1.4.5
 
       - name: Install locked dependencies
-        run: bun install --frozen-lockfile
+        id: install
+        run: bash scripts/ci-step.sh "Install" bun install --frozen-lockfile
 
+      # Each check runs whenever install succeeded, so one run reports
+      # every failing check instead of stopping at the first.
       - name: Lint
-        run: bun run lint
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: bash scripts/ci-step.sh "Lint" bun run lint
 
       - name: Typecheck
-        run: bun run typecheck
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: bash scripts/ci-step.sh "Typecheck" bun run typecheck
 
       - name: Test
-        run: bun run test
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: bash scripts/ci-step.sh "Test" bun run test
 
       - name: Build safe demo
-        run: bun run build
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: bash scripts/ci-step.sh "Build" bun run build
 
   # Advisory. Findings are surfaced for review but never mask a build failure.
   # gitleaks/gitleaks-action is deliberately not used: it requires a paid
@@ -78,7 +88,6 @@ jobs:
       - name: Scan working tree
         continue-on-error: true
         run: |
-          set -x
           ./gitleaks dir . --redact --no-banner --exit-code 1 \
             --report-format json --report-path worktree-leaks.json \
             2>&1 | tee worktree-scan.log
@@ -86,7 +95,6 @@ jobs:
       - name: Scan full git history
         continue-on-error: true
         run: |
-          set -x
           ./gitleaks git . --redact --no-banner --exit-code 1 \
             --report-format json --report-path history-leaks.json \
             2>&1 | tee history-scan.log
@@ -101,16 +109,21 @@ jobs:
               echo 0
             fi
           }
+          wt=$(count_findings worktree-leaks.json)
+          hist=$(count_findings history-leaks.json)
           {
             echo "### Secret scan (advisory)"
             echo ""
             echo "| Scope | Findings |"
             echo "| --- | --- |"
-            echo "| Working tree | $(count_findings worktree-leaks.json) |"
-            echo "| Full git history | $(count_findings history-leaks.json) |"
+            echo "| Working tree | ${wt} |"
+            echo "| Full git history | ${hist} |"
             echo ""
             echo "Findings are redacted. Rotate any live credential and purge it from history before merging."
           } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$wt" != "0" ] || [ "$hist" != "0" ]; then
+            echo "::warning title=Secret scan findings::Working tree: ${wt}, history: ${hist}. Download the gitleaks-reports artifact to review."
+          fi
 
       - name: Upload redacted scan reports
         if: always()
