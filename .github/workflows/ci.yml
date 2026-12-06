@@ -1,4 +1,4 @@
-name: CI — Lint, Typecheck, Tests & Build
+name: CI — Lint, Typecheck, Tests, Build & Secret Scan
 
 on:
   push:
@@ -20,6 +20,13 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Scan Git history for secrets
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
@@ -35,8 +42,11 @@ jobs:
       - name: TypeScript typecheck
         run: bun run typecheck
 
-      - name: Pure-logic unit tests
+      - name: Pure-logic and integrity tests
         run: bun run test
 
-      - name: Production build
+      - name: Production build in safe demo mode
+        env:
+          NEXT_PUBLIC_PUBLIC_SITE_ENABLED: "false"
+          NEXT_PUBLIC_VERIFIED_PUBLIC_CONTENT: "false"
         run: bun run build
