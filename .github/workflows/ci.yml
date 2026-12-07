@@ -53,9 +53,23 @@ jobs:
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: bash scripts/ci-step.sh "Test" bun run test
 
+      # next/font fetches Google fonts over the network during the build, so
+      # the build is not hermetic and fails intermittently with
+      # "TypeError: Cannot read properties of null". Retried while the durable
+      # fix (vendoring the fonts via next/font/local) is pending.
       - name: Build safe demo
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: bash scripts/ci-step.sh "Build" bun run build
+        run: |
+          for attempt in 1 2 3; do
+            if bash scripts/ci-step.sh "Build (attempt ${attempt})" bun run build; then
+              exit 0
+            fi
+            echo "::warning title=Build retry::Attempt ${attempt} failed; retrying in $((attempt * 15))s."
+            rm -rf .next
+            sleep $((attempt * 15))
+          done
+          echo "::error title=Build failed::All 3 attempts failed."
+          exit 1
 
   # Advisory. Findings are surfaced for review but never mask a build failure.
   # gitleaks/gitleaks-action is deliberately not used: it requires a paid

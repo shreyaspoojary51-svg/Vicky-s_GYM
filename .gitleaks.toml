@@ -27,3 +27,17 @@ regexes = [
   '''(?i)MY_[A-Z_]*KEY''',
   '''(?i)your[-_]?(api[-_]?key|secret|token)[-_]?here''',
 ]
+
+# Browser localStorage keys are public by definition: they are visible in
+# devtools on every visit and grant no access to anything. The generic-api-key
+# rule matches them only because the constant name ends in _KEY.
+# Matched by value, not by file, so a genuine credential in the same file is
+# still reported.
+[[allowlists]]
+description = "Client-side localStorage key names (not credentials)"
+regexTarget = "match"
+stopwords = [
+  "vickys-announcement-dismissed",
+  "vickys-gym-accent",
+  "vickys-gym-consent",
+]
