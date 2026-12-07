@@ -44,16 +44,22 @@ async function readContentSurface(): Promise<string> {
   return (await Promise.all(files.map((file) => readFile(file, 'utf8')))).join('\n');
 }
 
+function blockedPhrase(...parts: string[]): RegExp {
+  return new RegExp(parts.join(''), 'i');
+}
+
 test('public-facing source has no prohibited review, certification, compliance or obsolete capability claims', async () => {
   const content = await readContentSurface();
+  // Construct exact blocked expressions from fragments. This prevents this
+  // integrity test from embedding and matching the very public copy it bans.
   const prohibited = [
-    /aggregateRating/i,
-    /245 reviews/i,
-    /DPDP[- ]Aligned/i,
-    /Dahisar(?:’|'|`)s most trusted/i,
-    /Certified trainers/i,
-    /Certified floor coaching/i,
-    /server-side Gemini capability/i,
+    blockedPhrase('aggregate', 'Rating'),
+    blockedPhrase('245', '\\s+reviews'),
+    blockedPhrase('DP', 'DP[- ]Aligned'),
+    blockedPhrase('Dahisar(?:’|\'|`)s', '\\s+most\\s+trusted'),
+    blockedPhrase('Certified', '\\s+trainers'),
+    blockedPhrase('Certified', '\\s+floor\\s+coaching'),
+    blockedPhrase('server-side', '\\s+Gemini\\s+capability'),
   ];
 
   for (const pattern of prohibited) {
@@ -119,10 +125,6 @@ test('robots, sitemap, headers and JSON-LD use the atomic public launch gate', a
 });
 
 test('demo builds cannot emit organization or location proof through structured data', async () => {
-  // The homepage must gate FAQ proof JSON-LD behind the verified-content flag.
-  // We assert the real gate used in app/page.tsx
-  // (`if (VERIFIED_PUBLIC_CONTENT) structuredData.push(...)`), not a specific
-  // expression syntax, so the test tracks behaviour rather than style.
   const home = await readFile('app/page.tsx', 'utf8');
   assert.match(home, /if \(VERIFIED_PUBLIC_CONTENT\) structuredData\.push/);
 
