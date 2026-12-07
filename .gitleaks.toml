@@ -1,0 +1,43 @@
+title = "Vicky's Gym secret scanning configuration"
+
+[extend]
+useDefault = true
+
+# Dependency lockfiles contain integrity hashes, and the test suite contains
+# deliberately fake credentials. Neither is a live secret. Real environment
+# values are never committed: .env.example ships empty placeholders only.
+[[allowlists]]
+description = "Lockfiles, test fixtures and placeholder environment samples"
+condition = "OR"
+paths = [
+  '''bun\.lock''',
+  '''package-lock\.json''',
+  '''yarn\.lock''',
+  '''pnpm-lock\.yaml''',
+  '''.*\.test\.ts$''',
+  '''.*\.test\.tsx$''',
+  '''\.env\.example$''',
+]
+
+[[allowlists]]
+description = "Obvious non-production placeholder values"
+regexTarget = "line"
+regexes = [
+  '''(?i)(test|fake|dummy|example|placeholder|sample)[-_]?secret''',
+  '''(?i)MY_[A-Z_]*KEY''',
+  '''(?i)your[-_]?(api[-_]?key|secret|token)[-_]?here''',
+]
+
+# Browser localStorage keys are public by definition: they are visible in
+# devtools on every visit and grant no access to anything. The generic-api-key
+# rule matches them only because the constant name ends in _KEY.
+# Matched by value, not by file, so a genuine credential in the same file is
+# still reported.
+[[allowlists]]
+description = "Client-side localStorage key names (not credentials)"
+regexTarget = "match"
+stopwords = [
+  "vickys-announcement-dismissed",
+  "vickys-gym-accent",
+  "vickys-gym-consent",
+]

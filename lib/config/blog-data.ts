@@ -39,7 +39,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     readTime: '6 min read',
     author: "Vicky's Gym Team",
     authorBio:
-      'Written by the certified coaching and operations team at Vicky’s Gym & Fitness Centre, training Dahisar East, Dahisar West, and Malad East since 2019.',
+      'Written by the coaching and operations team at Vicky’s Gym & Fitness Centre in Dahisar and Malad, Mumbai.',
     heroImage: '/images/hero-gym-floor.jpg',
     heroAlt: 'Air-conditioned strength training floor inside Vicky’s Gym in Dahisar East',
     nearestBranchSlug: 'dahisar-east-kokanipada',
@@ -95,7 +95,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         id: 'take-a-trial-first',
         heading: 'Test the floor with a zero-pressure free trial',
         paragraphs: [
-          'Reading directory reviews on Justdial or Google is a smart first filter — our Dahisar network carries 245+ public reviews averaging 4.3★ — but nothing replaces feeling the bar in your hands and talking to the coach who will guide your first month. Book a complimentary trial at our Kokanipada flagship (near Godavari School) or C.S. Road studio, bring indoor shoes and a towel, and judge the environment yourself.',
+          'Reading directory reviews on Justdial or Google is a smart first filter — look for recent, specific reviews rather than the star average alone — but nothing replaces feeling the bar in your hands and talking to the coach who will guide your first month. Book a complimentary trial at our Kokanipada flagship (near Godavari School) or C.S. Road studio, bring indoor shoes and a towel, and judge the environment yourself.',
         ],
       },
     ],
@@ -124,7 +124,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     readTime: '5 min read',
     author: "Vicky's Gym Team",
     authorBio:
-      'Written by the certified coaching team at Vicky’s Gym & Fitness Centre, helping northern Mumbai members build sustainable fat-loss habits since 2019.',
+      'Written by the coaching team at Vicky’s Gym & Fitness Centre, helping northern Mumbai members build sustainable fat-loss habits.',
     heroImage: '/images/functional-turf.jpg',
     heroAlt: 'Functional conditioning turf lane with sleds and battle ropes at Vicky’s Gym',
     nearestBranchSlug: 'dahisar-east-cs-road',
@@ -157,7 +157,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         id: 'practical-weekly-split',
         heading: 'The 4-day fat-loss blueprint our coaches recommend',
         paragraphs: [
-          'You do not need two hours a day or seven days a week to lose fat cleanly. Here is the exact 45-to-55-minute structure our certified trainers build for working adults across Dahisar and Malad:',
+          'You do not need two hours a day or seven days a week to lose fat cleanly. Here is the exact 45-to-55-minute structure our floor coaches build for working adults across Dahisar and Malad:',
         ],
         bullets: [
           'Monday — Full-Body Strength A: Goblet squats, dumbbell bench press, lat pulldowns, plank holds (40 mins) + 10 mins brisk incline walk.',
@@ -202,7 +202,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     authorBio:
       'Written by the onboarding coaches at Vicky’s Gym & Fitness Centre, welcoming first-time lifters across Dahisar and Malad every day.',
     heroImage: '/images/coach-session.jpg',
-    heroAlt: 'Certified Vicky’s Gym trainer guiding a beginner on proper dumbbell form',
+    heroAlt: 'Vicky’s Gym trainer guiding a beginner on proper dumbbell form (demonstration image)',
     nearestBranchSlug: 'malad-east',
     nearestBranchName: 'Malad East Branch',
     tldr: [
@@ -218,7 +218,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         heading: 'First truth: everybody is focused on their own set',
         paragraphs: [
           'The biggest obstacle for most beginners in Mumbai is not lack of willpower — it is the fear of walking onto a gym floor, not knowing how to adjust a cable pin, and feeling watched. Here is the honest reality: ninety-five percent of people in the gym have headphones on, are counting their own reps, or are thinking about dinner.',
-          'At Vicky’s Gym, our floor culture is deliberately welcoming. Whether you visit our Kokanipada flagship, C.S. Road studio, or Malad East branch, simply tell the front desk "It is my first day" and a certified coach will walk you through every machine step by step.',
+          'At Vicky’s Gym, our floor culture is deliberately welcoming. Whether you visit our Kokanipada flagship, C.S. Road studio, or Malad East branch, simply tell the front desk "It is my first day" and a floor coach will walk you through every machine step by step.',
         ],
       },
       {
