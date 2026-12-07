@@ -102,28 +102,40 @@ jobs:
       - name: Summarise findings
         if: always()
         run: |
-          count_findings() {
-            if [ -s "$1" ]; then
-              python3 -c "import json,sys;print(len(json.load(open(sys.argv[1]))))" "$1" 2>/dev/null || echo "unparsed"
-            else
-              echo 0
-            fi
-          }
-          wt=$(count_findings worktree-leaks.json)
-          hist=$(count_findings history-leaks.json)
-          {
-            echo "### Secret scan (advisory)"
-            echo ""
-            echo "| Scope | Findings |"
-            echo "| --- | --- |"
-            echo "| Working tree | ${wt} |"
-            echo "| Full git history | ${hist} |"
-            echo ""
-            echo "Findings are redacted. Rotate any live credential and purge it from history before merging."
-          } >> "$GITHUB_STEP_SUMMARY"
-          if [ "$wt" != "0" ] || [ "$hist" != "0" ]; then
-            echo "::warning title=Secret scan findings::Working tree: ${wt}, history: ${hist}. Download the gitleaks-reports artifact to review."
-          fi
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json, os
+
+          def load(path):
+              try:
+                  with open(path) as fh:
+                      return json.load(fh) or []
+              except (FileNotFoundError, ValueError):
+                  return []
+
+          scopes = [("Working tree", load("worktree-leaks.json")),
+                    ("Full git history", load("history-leaks.json"))]
+
+          print("### Secret scan (advisory)\n")
+          print("| Scope | Findings |\n| --- | --- |")
+          for name, items in scopes:
+              print(f"| {name} | {len(items)} |")
+          print("\n| Scope | Rule | File | Line | Commit |\n| --- | --- | --- | --- | --- |")
+          for name, items in scopes:
+              for f in items:
+                  rule = f.get("RuleID", "?")
+                  path = f.get("File", "?")
+                  line = f.get("StartLine", "?")
+                  commit = (f.get("Commit") or "")[:7] or "-"
+                  print(f"| {name} | {rule} | `{path}` | {line} | {commit} |")
+                  # Redacted metadata only. The matched value is never printed.
+                  os.system(
+                      "echo " + json.dumps(
+                          f"::warning title=Secret scan ({name})::{rule} in {path}:{line} commit {commit}"
+                      )
+                      + " >&2"
+                  )
+          print("\nFindings are redacted. Rotate any live credential and purge it from history before merging.")
+          PY
 
       - name: Upload redacted scan reports
         if: always()
