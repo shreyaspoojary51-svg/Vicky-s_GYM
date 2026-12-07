@@ -15,6 +15,7 @@ import { Footer } from '@/components/layout/Footer';
 import { FloatingActions } from '@/components/layout/FloatingActions';
 import { QuickTrialModal } from '@/components/forms/QuickTrialModal';
 import { CANONICAL_DOMAIN } from '@/lib/seo';
+import { PUBLIC_LAUNCH_ENABLED } from '@/lib/runtime-config';
 
 const barlowCondensed = Barlow_Condensed({
   subsets: ['latin'],
@@ -48,11 +49,11 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(CANONICAL_DOMAIN),
   title: {
-    default: "Vicky's Gym & Fitness Centre — Dahisar East & Malad East, Mumbai",
+    default: "Vicky's Gym & Fitness Centre — Dahisar & Malad, Mumbai",
     template: "%s | Vicky's Gym Mumbai",
   },
   description:
-    'Air-conditioned gym floors, certified trainers, functional turf, steam recovery, honest pricing and free coached trials across Dahisar and Malad.',
+    'Neighbourhood gym branches in Dahisar and Malad, Mumbai. Compare branches, review membership options and request a trial visit before you pay.',
   applicationName: "Vicky's Gym & Fitness Centre",
   authors: [{ name: "Vicky's Gym & Fitness Centre" }],
   creator: "Vicky's Gym & Fitness Centre",
@@ -68,10 +69,7 @@ export const metadata: Metadata = {
     'gym Dahisar East',
     'gym Dahisar West',
     'gym Malad East',
-    'gym with steam room Mumbai',
-    'functional turf gym Dahisar',
-    'personal trainer Dahisar',
-    'gym free trial Mumbai',
+    'gym trial visit Mumbai',
   ],
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
@@ -80,12 +78,14 @@ export const metadata: Metadata = {
     icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
   },
   manifest: '/manifest.webmanifest',
+  // Default robots follow the atomic launch gate. Page-level metadata from
+  // buildPageMetadata applies the same gate; this covers routes without it.
   robots: {
-    index: true,
-    follow: true,
+    index: PUBLIC_LAUNCH_ENABLED,
+    follow: PUBLIC_LAUNCH_ENABLED,
     googleBot: {
-      index: true,
-      follow: true,
+      index: PUBLIC_LAUNCH_ENABLED,
+      follow: PUBLIC_LAUNCH_ENABLED,
       'max-image-preview': 'large',
       'max-snippet': -1,
       'max-video-preview': -1,

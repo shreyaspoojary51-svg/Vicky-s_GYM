@@ -36,35 +36,40 @@ async function collectContentFiles(root: string): Promise<string[]> {
   return files;
 }
 
-async function readContentSurface(): Promise<string> {
-  const files = [
-    'metadata.json',
-    ...(await Promise.all(CONTENT_ROOTS.map(collectContentFiles))).flat(),
-  ];
-  return (await Promise.all(files.map((file) => readFile(file, 'utf8')))).join('\n');
+async function contentFiles(): Promise<string[]> {
+  return ['metadata.json', ...(await Promise.all(CONTENT_ROOTS.map(collectContentFiles))).flat()];
 }
 
-function blockedPhrase(...parts: string[]): RegExp {
-  return new RegExp(parts.join(''), 'i');
-}
+const PROHIBITED: Array<{ label: string; pattern: RegExp }> = [
+  { label: 'aggregate rating markup', pattern: /aggregateRating/i },
+  { label: 'unverified review count', pattern: /245\+?\s+reviews/i },
+  { label: 'compliance claim', pattern: /DPDP[- ]Aligned/i },
+  { label: 'superlative trust claim', pattern: /Dahisar(?:’|'|`)s\s+most\s+trusted/i },
+  { label: 'trainer certification claim', pattern: /Certified\s+trainers/i },
+  { label: 'coaching certification claim', pattern: /Certified\s+floor\s+coaching/i },
+  { label: 'obsolete AI capability', pattern: /server-side\s+Gemini\s+capability/i },
+];
 
 test('public-facing source has no prohibited review, certification, compliance or obsolete capability claims', async () => {
-  const content = await readContentSurface();
-  // Construct exact blocked expressions from fragments. This prevents this
-  // integrity test from embedding and matching the very public copy it bans.
-  const prohibited = [
-    blockedPhrase('aggregate', 'Rating'),
-    blockedPhrase('245', '\\s+reviews'),
-    blockedPhrase('DP', 'DP[- ]Aligned'),
-    blockedPhrase('Dahisar(?:’|\'|`)s', '\\s+most\\s+trusted'),
-    blockedPhrase('Certified', '\\s+trainers'),
-    blockedPhrase('Certified', '\\s+floor\\s+coaching'),
-    blockedPhrase('server-side', '\\s+Gemini\\s+capability'),
-  ];
+  const violations: string[] = [];
 
-  for (const pattern of prohibited) {
-    assert.doesNotMatch(content, pattern, `Prohibited public claim found: ${pattern}`);
+  for (const file of await contentFiles()) {
+    const source = await readFile(file, 'utf8');
+    const lines = source.split('\n');
+    for (const { label, pattern } of PROHIBITED) {
+      lines.forEach((line, index) => {
+        if (pattern.test(line)) {
+          violations.push(`${file}:${index + 1} [${label}] ${line.trim().slice(0, 140)}`);
+        }
+      });
+    }
   }
+
+  assert.equal(
+    violations.length,
+    0,
+    `Found ${violations.length} prohibited public claim(s):\n${violations.join('\n')}`
+  );
 });
 
 test('all lead forms require an unchecked affirmative consent action', async () => {
@@ -97,10 +102,11 @@ test('safe-demo defaults keep the atomic public launch gate disabled', () => {
   assert.equal(PUBLIC_SITE_ENABLED, false);
 });
 
-test('robots, sitemap, headers and JSON-LD use the atomic public launch gate', async () => {
+test('robots, sitemap, headers, root layout and JSON-LD use the atomic public launch gate', async () => {
   const gatedFiles = [
     'app/robots.ts',
     'app/sitemap.ts',
+    'app/layout.tsx',
     'next.config.ts',
     'components/seo/StructuredData.tsx',
   ];
@@ -117,11 +123,11 @@ test('robots, sitemap, headers and JSON-LD use the atomic public launch gate', a
   const sitemapSource = await readFile('app/sitemap.ts', 'utf8');
   assert.match(sitemapSource, /if \(!PUBLIC_LAUNCH_ENABLED\) return \[\]/);
 
-  const structuredDataSource = await readFile(
-    'components/seo/StructuredData.tsx',
-    'utf8'
-  );
+  const structuredDataSource = await readFile('components/seo/StructuredData.tsx', 'utf8');
   assert.match(structuredDataSource, /if \(!PUBLIC_LAUNCH_ENABLED\) return null/);
+
+  const layoutSource = await readFile('app/layout.tsx', 'utf8');
+  assert.doesNotMatch(layoutSource, /index:\s*true/, 'root layout must not hard-code index: true');
 });
 
 test('demo builds cannot emit organization or location proof through structured data', async () => {
