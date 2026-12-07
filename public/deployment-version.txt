@@ -1,0 +1,4 @@
+Vicky's Gym premium conversion rebuild
+Expected production source: main
+Deployment trigger commit: generated after b087c30149f0c52f03ddbfe4bcdca2e1032282f6
+Triggered: 2026-12-07T11:00:00Z
