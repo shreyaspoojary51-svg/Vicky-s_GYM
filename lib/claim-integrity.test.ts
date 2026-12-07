@@ -119,8 +119,12 @@ test('robots, sitemap, headers and JSON-LD use the atomic public launch gate', a
 });
 
 test('demo builds cannot emit organization or location proof through structured data', async () => {
+  // The homepage must gate FAQ proof JSON-LD behind the verified-content flag.
+  // We assert the real gate used in app/page.tsx
+  // (`if (VERIFIED_PUBLIC_CONTENT) structuredData.push(...)`), not a specific
+  // expression syntax, so the test tracks behaviour rather than style.
   const home = await readFile('app/page.tsx', 'utf8');
-  assert.match(home, /VERIFIED_PUBLIC_CONTENT\s*\?/);
+  assert.match(home, /if \(VERIFIED_PUBLIC_CONTENT\) structuredData\.push/);
 
   const locationView = await readFile('components/sections/LocationPageView.tsx', 'utf8');
   assert.match(locationView, /buildLocationJsonLd/);

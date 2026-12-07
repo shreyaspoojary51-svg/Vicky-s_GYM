@@ -8,15 +8,19 @@ import {
   buildLocationJsonLd,
   buildOrganizationJsonLd,
   validateJsonLd,
+  CANONICAL_DOMAIN,
 } from './seo.ts';
 import { HOMEPAGE_FAQS } from './config/site.ts';
 import { LOCATIONS } from './config/location-data.ts';
 import { BLOG_ARTICLES } from './config/blog-data.ts';
 
-test('buildCanonicalUrl resolves root and subpaths onto https://www.vickysgym.in', () => {
-  assert.equal(buildCanonicalUrl('/'), 'https://www.vickysgym.in');
-  assert.equal(buildCanonicalUrl('/pricing'), 'https://www.vickysgym.in/pricing');
-  assert.equal(buildCanonicalUrl('free-trial'), 'https://www.vickysgym.in/free-trial');
+test('buildCanonicalUrl resolves root and subpaths onto the configured canonical domain', () => {
+  // Compare against CANONICAL_DOMAIN rather than a hardcoded production URL so
+  // the test holds under any NEXT_PUBLIC_SITE_URL, including the localhost
+  // value CI configures for the safe-demo build.
+  assert.equal(buildCanonicalUrl('/'), CANONICAL_DOMAIN);
+  assert.equal(buildCanonicalUrl('/pricing'), `${CANONICAL_DOMAIN}/pricing`);
+  assert.equal(buildCanonicalUrl('free-trial'), `${CANONICAL_DOMAIN}/free-trial`);
 });
 
 test('Organization, LocalBusiness, FAQPage, Article, and BreadcrumbList JSON-LD validate cleanly', () => {
