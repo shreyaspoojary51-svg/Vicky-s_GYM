@@ -35,7 +35,8 @@ export function QuickTrialModal() {
     try {
       const response = await fetch('/api/lead', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...data, email: '', preferredTime: 'Morning (6:00 AM – 11:00 AM)', goal: 'General Fitness', heardFrom: 'Other', formType: 'quick-trial' }),
+        // formType must be one of the values accepted by freeTrialSchema ('full' | 'modal' | 'contact').
+        body: JSON.stringify({ ...data, email: '', preferredTime: 'Morning (6:00 AM – 11:00 AM)', goal: 'General Fitness', heardFrom: 'Other', formType: 'modal' }),
       });
       const json = await response.json();
       if (!response.ok || !json.success) { setFallbackUrl(json.whatsappUrl ?? null); throw new Error(json.message || 'We could not deliver your request.'); }
