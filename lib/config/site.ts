@@ -74,6 +74,8 @@ export const SITE_CONFIG = {
   legalName: "Vicky's Gym & Fitness Centre",
   alternateName: "Vicky's Fitness Center",
   proprietor: 'Vivek Bapu Kadam',
+  // Owner-dependent. Must be checked against the trademark registry before
+  // any public page states it.
   trademark: {
     appId: '4116149',
     classNo: 'Class 41',
@@ -95,20 +97,22 @@ export const SITE_CONFIG = {
   demoBannerNote:
     'Interactive client presentation preview built for Vicky’s Gym & Fitness Centre.',
   hero: {
-    eyebrow: 'DAHISAR EAST · SINCE 2019',
-    headline: "Dahisar's Most Trusted Gym — Start Your Free Trial Today",
+    eyebrow: 'DAHISAR · MALAD · MUMBAI',
+    headline: 'Train Where You Will Actually Keep Showing Up',
     subhead:
-      'Certified trainers, fully air-conditioned floors, an outdoor synthetic turf lane, steam recovery, and honest plans from ₹3,000/month. Walk in today — no pressure, no lock-in stress.',
+      'Pick your goal, choose the branch nearest your commute and request a trial visit at the hour you really train. See the floor and the coaching before you pay anything.',
     primaryCta: 'Book Your Free Trial',
     secondaryCta: 'Call +91 98334 87070',
     videoSrc: '/assets/aistudio/gemini_generated_video_b6f151c6_26662937.mp4',
     posterSrc: '/images/hero-gym-floor.jpg',
   },
+  // Demo-safe facts only. Ratings, review counts, member counts and years in
+  // business are added back only with an owner-supplied, linkable source.
   trustStats: [
-    { value: 7, suffix: '+', label: 'Years Training', detail: 'Registered trademark since 2019' },
-    { value: 4, suffix: '', label: 'Mumbai Locations', detail: 'Dahisar East, West & Malad East' },
-    { value: 4.3, suffix: '★', decimals: 1, label: 'Average Rating', detail: '245+ reviews across directories' },
-    { value: 500, suffix: '+', label: 'Members Guided', detail: 'Beginners to competitive lifters' },
+    { value: 4, suffix: '', label: 'Decision Checks', detail: 'Floor, coaching, routine and complete price' },
+    { value: 2, suffix: ' min', label: 'Request Form', detail: 'Branch and preferred time window' },
+    { value: 0, suffix: '', decimals: 0, label: 'Card Details Online', detail: 'Requests never collect payment' },
+    { value: 1, suffix: '', label: 'Visit Before You Pay', detail: 'Judge the floor at your training hour' },
   ],
   valuePillars: [
     {
@@ -117,11 +121,11 @@ export const SITE_CONFIG = {
       headline: 'Train cool year-round',
       description:
         'Climate-controlled training floors engineered for Mumbai humidity so your last working set feels as sharp as your warm-up.',
-      metric: 'Full-floor HVAC',
+      metric: 'Floor comfort (to be confirmed per branch)',
     },
     {
       index: '02',
-      title: 'Certified Trainers',
+      title: 'Floor Coaching',
       headline: 'Coaching matched to your goal',
       description:
         'Floor coaches who know your name, check your barbell mechanics, and build realistic plans for fat loss, muscle gain, or returning after a break.',
@@ -265,11 +269,11 @@ export const EQUIPMENT_GALLERY: GalleryItem[] = [
   {
     id: 'eq-coach-floor',
     title: 'One-on-One Form Coaching Zone',
-    caption: 'C.S. Road Branch · Dedicated coaching benches where certified trainers guide beginners safely.',
+    caption: 'C.S. Road Branch · Dedicated coaching benches where floor coaches guide beginners safely.',
     branch: 'C.S. Road (Dahisar East)',
     category: 'Floor',
     image: '/images/coach-session.jpg',
-    alt: 'Certified trainer guiding a gym member through dumbbell shoulder press form at Vicky’s Gym Dahisar East',
+    alt: 'Trainer guiding a gym member through dumbbell shoulder press form (demonstration image)',
     aspect: 'standard',
   },
   {
@@ -476,7 +480,7 @@ export const EXTENDED_FAQS: FaqItem[] = [
     category: 'Trial',
     question: 'I have never stepped into a gym before. Will a trainer guide me?',
     answer:
-      'Absolutely. Every new member starts with a guided floor orientation where a certified trainer explains machine safety, basic form, and a simple 3-day starter schedule so you never feel lost.',
+      'Yes. Every new member starts with a guided floor orientation where a floor coach explains machine safety, basic form, and a simple 3-day starter schedule so you never feel lost.',
   },
   {
     id: 'faq-hours',

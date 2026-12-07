@@ -21,7 +21,7 @@ export function Footer() {
     <footer className="border-t border-white/10 bg-[#0B0B0A] text-[var(--text-secondary)] pb-24 lg:pb-12">
       <div className="mx-auto max-w-[1440px] px-4 pt-16 pb-10 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-12">
-          {/* Column 1: Brand & Registered Trademark */}
+          {/* Column 1: Brand */}
           <div className="lg:col-span-4 space-y-5">
             <Link
               href="/"
@@ -31,23 +31,22 @@ export function Footer() {
                 VICKY&apos;S
               </span>
               <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--accent)]">
-                EST. 2019 · MUMBAI
+                MUMBAI
               </span>
             </Link>
 
             <p className="max-w-sm text-sm leading-relaxed text-[var(--text-secondary)]">
-              Real iron, full-floor air conditioning, outdoor synthetic turf conditioning, detox
-              steam recovery, and certified floor coaching across northern Mumbai.
+              Neighbourhood strength training in Dahisar and Malad, Mumbai. Visit at the hour you
+              actually train, see the floor for yourself and decide before you pay.
             </p>
 
             <div className="border-t border-white/10 pt-4 text-xs space-y-1">
               <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--text-primary)]">
                 <ShieldCheck className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
-                <span>Registered Trademark · Class 41</span>
+                <span>Client preview</span>
               </div>
-              <p className="text-[var(--text-secondary)]">Proprietor: {SITE_CONFIG.proprietor}</p>
-              <p className="font-mono text-[11px] text-[var(--text-secondary)] tabular-nums">
-                App ID {SITE_CONFIG.trademark.appId} · Valid through {SITE_CONFIG.trademark.validUntil}
+              <p className="text-[var(--text-secondary)]">
+                Branch, pricing, coaching and business details are pending owner approval.
               </p>
             </div>
           </div>
@@ -78,7 +77,7 @@ export function Footer() {
                   href="/locations"
                   className="inline-block font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--accent)] hover:underline"
                 >
-                  All 4+ Mumbai Locations →
+                  All Locations →
                 </Link>
               </li>
             </ul>
@@ -93,7 +92,7 @@ export function Footer() {
               {[
                 { label: 'Free Trial', href: '/free-trial' },
                 { label: 'Membership Plans', href: '/pricing' },
-                { label: 'Certified Coaches', href: '/trainers' },
+                { label: 'Coaches', href: '/trainers' },
                 { label: 'Floor Lookbook', href: '/gallery' },
                 { label: 'Transformations', href: '/transformations' },
                 { label: 'Our Story', href: '/about' },
